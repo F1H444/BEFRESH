@@ -1,0 +1,84 @@
+<?php
+
+use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\DashboardUserController;
+use App\Http\Controllers\DataKategoriController;
+use App\Http\Controllers\DataKueController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\ProdukController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\ProfileController;
+use App\Models\Kategori;
+use App\Models\Produk;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::get('/', function () {
+    $kues = Produk::with(['kategori'])->latest()->paginate(8);
+    $kategoris = Kategori::all();
+    return view('landingpage.welcome', [
+        'kues' => $kues,
+        'kategoris' => $kategoris
+    ]);
+});
+
+Route::get('/detail', function () {
+    return view('landingpage.detail');
+});
+
+Route::get('/about', function () {
+    return view('landingpage.about');
+});
+
+// Route::get('/shop', function () {
+//     return view('landingpage.shop');
+// });
+Route::get('/shop', [DashboardUserController::class, 'shop']);
+Route::get('/shop/{kategori:id}', [DashboardUserController::class, 'kproduk']);
+
+Route::get('/contact', function () {
+    return view('landingpage.contact');
+});
+
+Route::get('/cart', function () {
+    return view('landingpage.cart');
+});
+
+Route::get('/checkout', function () {
+    return view('landingpage.checkout');
+});
+
+Route::get('/whishlist', function () {
+    return view('landingpage.whishlist');
+});
+Route::get('/dashboard-admin', [AdminDashboardController::class, 'index']);
+
+Route::get('/login', [LoginController::class, 'index'])->name('login')->middleware('guest');
+Route::post('/login', [LoginController::class, 'login']);
+Route::post('/logout', [LoginController::class, 'logout']);
+
+Route::get('/register', [RegisterController::class, 'index'])->middleware('guest');
+Route::post('/register', [RegisterController::class, 'register']);
+
+Route::group(['prefix' => 'adminpage', 'Middleware' => ['login', 'level:admin']], function () {
+    Route::get('/', [LoginController::class, 'index']);
+});
+
+Route::resource('/data-kue', DataKueController::class);
+Route::get('/data-kategori/list/{kategori:id}', [DataKategoriController::class, 'list']);
+Route::resource('/data-kategori', DataKategoriController::class);
+
+Route::get('/profile-user', [ProfileController::class, 'index'])->middleware('auth');
+Route::post('/profile-user/{user:id}', [ProfileController::class, 'update'])->middleware('auth');
+
+Route::get('/produk/{produk:id}', [ProdukController::class, 'index']);

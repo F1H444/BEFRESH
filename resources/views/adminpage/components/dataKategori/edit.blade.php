@@ -1,0 +1,24 @@
+{{-- @dd($produk) --}}
+@extends('adminpage.layouts.main')
+@section('container')
+<div class="container mt-5">
+    <div class="card mt-4">
+      <div class="card-body">
+        <h4 class="card-title text-light">Edit Kategori</h4>
+        <form action="/data-kategori/{{ $kategori->id }}" method="post" enctype="multipart/form-data">
+          @method('put')
+          @csrf
+
+              
+            </div>
+            <div class="mb-3 text-light">
+              <label for="nama_kategori" class="form-label">Nama</label>
+              <input type="text" class="form-control" id="nama_kategori" name="nama" value="{{ old('nama', $kategori->nama) }}">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+      </div>
+    </div>
+</div>
+@endsection
