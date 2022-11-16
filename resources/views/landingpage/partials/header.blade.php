@@ -33,7 +33,7 @@
                                 
                             </div>
                             <div class="header__top__right__cart">
-                                <a href="#"><img src="assets/img/icon/cart.png" alt=""> <span>0</span></a>
+                                <a href="cart"><img src="assets/img/icon/cart.png" alt=""> <span>0</span></a>
                                 <div class="cart__price">Cart: <span>$0.00</span></div>
                             </div>
                         </div>
@@ -52,14 +52,7 @@
                         <li class="{{ Request::is('about') ? 'active' : '' }}"><a href="/about">About</a></li>
                         <li class="{{ Request::is('shop') ? 'active' : '' }}"><a href="/shop">Shop</a></li>
                         <li class="{{ Request::is('contact') ? 'active' : '' }}"><a href="/contact">Contact</a></li>
-                        <li><a href="#">Pages</a>
-                            <ul class="dropdown">
-                                <li><a href="/detail">Shop Details</a></li>
-                                <li><a href="/cart">Shoping Cart</a></li>
-                                <li><a href="/checkout">Check Out</a></li>
-                                <li><a href="/whishlist">Wishlist</a></li>
-                            </ul>
-                        </li>
+                        
                         {{-- <li><a href="./blog.html">Blog</a></li>
                         <li><a href="./contact.html">Contact</a></li> --}}
                     </ul>

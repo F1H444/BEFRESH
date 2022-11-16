@@ -1,11 +1,11 @@
 @extends('landingpage.layouts.main')
 @section('container')
-<section class="hero">
-    <div class="hero__slider owl-carousel">
-        <div class="hero__item set-bg " data-setbg="assets/img/hero/hero-1.jpg">
-            <div class="container">
-                <div class="row d-flex justify-content-center">
-                    {{-- <div class="col-lg-8">
+    <section class="hero">
+        <div class="hero__slider owl-carousel">
+            <div class="hero__item set-bg " data-setbg="assets/img/hero/hero-1.jpg">
+                <div class="container">
+                    <div class="row d-flex justify-content-center">
+                        {{-- <div class="col-lg-8">
                         <div class="hero__text">
                             @auth                 
                             <h2>Hello, {{ auth()->user()->name }}</h2>
@@ -14,14 +14,14 @@
                             <a href="" class="primary-btn">Our cakes</a>
                         </div>
                     </div> --}}
+                    </div>
                 </div>
             </div>
+
         </div>
-        
-    </div>
-</section>
-     <!-- About Section Begin -->
-     {{-- <section class="about spad">
+    </section>
+    <!-- About Section Begin -->
+    {{-- <section class="about spad">
         <div class="container">
             <div class="row">
                 <div class="col-lg-6 col-md-6">
@@ -69,13 +69,15 @@
         <div class="container">
             <div class="row">
                 <div class="categories__slider owl-carousel">
-                    @foreach ($kategoris as $kategori)   
-                        <div class="categories__item">
-                            <div class="categories__item__icon">
-                                <span class="flaticon-029-cupcake-3"></span>
-                                <h5>{{ $kategori->nama }}</h5>
+                    @foreach ($kategoris as $kategori)
+                        <a href="/shop/{{ $kategori->id }}">
+                            <div class="categories__item">
+                                <div class="categories__item__icon">
+                                    <span class="flaticon-029-cupcake-3"></span>
+                                    <h5>{{ $kategori->nama }}</h5>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     @endforeach
                 </div>
             </div>
@@ -143,7 +145,7 @@
                                 <span class="icon_star-half_alt"></span>
                             </div>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
+                                ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -165,7 +167,7 @@
                                 <span class="icon_star-half_alt"></span>
                             </div>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
+                                ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -187,7 +189,7 @@
                                 <span class="icon_star-half_alt"></span>
                             </div>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
+                                ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -209,7 +211,7 @@
                                 <span class="icon_star-half_alt"></span>
                             </div>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
+                                ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -231,7 +233,7 @@
                                 <span class="icon_star-half_alt"></span>
                             </div>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
+                                ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
                         </div>
                     </div>
                     <div class="col-lg-6">
@@ -253,7 +255,7 @@
                                 <span class="icon_star-half_alt"></span>
                             </div>
                             <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt
-                            ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
+                                ut labore et dolore magna aliqua viverra lacus vel facilisis.</p>
                         </div>
                     </div>
                 </div>
@@ -313,6 +315,4 @@
         </div>
     </section> --}}
     <!-- Instagram Section End -->
-
-    
 @endsection

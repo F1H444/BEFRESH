@@ -29,7 +29,6 @@
                                 </div>
                             </div>
                             <a href="/cart" class="primary-btn">Add to cart</a>
-                            <a href="/whishlist" class="heart__btn"><span class="icon_heart_alt"></span></a>
                         </div>
                     </div>
                 </div>

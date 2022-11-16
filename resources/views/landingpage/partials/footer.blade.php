@@ -5,9 +5,9 @@
                 <div class="footer__widget">
                     <h6>WORKING HOURS</h6>
                     <ul>
-                        <li>Monday - Friday: 08:00 am – 08:30 pm</li>
-                        <li>Saturday: 10:00 am – 16:30 pm</li>
-                        <li>Sunday: 10:00 am – 16:30 pm</li>
+                        <li>Senin - Jumat: 08:00 – 21.00 pm</li>
+                        <li>Sabtu - Minggu: 09:00 – 19.00</li>
+                        
                     </ul>
                 </div>
             </div>
@@ -38,7 +38,7 @@
             </div>
         </div>
     </div>
-    <div class="copyright">
+    {{-- <div class="copyright">
         <div class="container">
             <div class="row">
                 <div class="col-lg-7">
@@ -57,5 +57,5 @@
             </div>
         </div>
     </div>
-</div>
+</div> --}}
 </footer>
