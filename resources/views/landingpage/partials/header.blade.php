@@ -30,7 +30,7 @@
                         <div class="header__top__right">
                             <div class="header__top__right__links">
                                 <a href="#" class="search-switch"><img src="assets/img/icon/search.png" alt=""></a>
-                                <a href="/whishlist"><img src="assets/img/icon/heart.png" alt=""></a>
+                                
                             </div>
                             <div class="header__top__right__cart">
                                 <a href="#"><img src="assets/img/icon/cart.png" alt=""> <span>0</span></a>
