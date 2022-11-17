@@ -3,7 +3,7 @@
         <div class="row">
             <div class="col-lg-4 col-md-6 col-sm-6">
                 <div class="footer__widget">
-                    <h6>WORKING HOURS</h6>
+                    <h6>WORK HOURS</h6>
                     <ul>
                         <li>Senin - Jumat: 08:00 – 21.00 pm</li>
                         <li>Sabtu - Minggu: 09:00 – 19.00</li>
