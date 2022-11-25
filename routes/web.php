@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DataKategoriController;
 use App\Http\Controllers\DataKueController;
+use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RegisterController;
@@ -32,17 +33,11 @@ Route::get('/', function () {
     ]);
 });
 
-Route::get('/detail', function () {
-    return view('landingpage.detail');
-});
 
 Route::get('/about', function () {
     return view('landingpage.about');
 });
 
-// Route::get('/shop', function () {
-//     return view('landingpage.shop');
-// });
 Route::get('/shop', [DashboardUserController::class, 'shop']);
 Route::get('/shop/{kategori:id}', [DashboardUserController::class, 'kproduk']);
 
@@ -82,3 +77,8 @@ Route::get('/profile-user', [ProfileController::class, 'index'])->middleware('au
 Route::post('/profile-user/{user:id}', [ProfileController::class, 'update'])->middleware('auth');
 
 Route::get('/produk/{produk:id}', [ProdukController::class, 'index']);
+Route::post('/cart/{produk:id}', [KeranjangController::class, 'addToCart'])->middleware('auth');
+Route::get('/cart', [KeranjangController::class, 'index'])->middleware('auth');
+
+Route::post('/cart/{keranjang:id}/update', [KeranjangController::class, 'updateCart'])->middleware('auth');
+Route::delete('/cart/hapus/{keranjang:id}', [KeranjangController::class, 'hapus'])->middleware('auth');

@@ -48,7 +48,6 @@ class DataKategoriController extends Controller
         Kategori::create($validateData);
 
         return redirect('/data-kategori')->with('berhasil', 'Kategori Baru Telah Dibuat!');
-
     }
 
     /**
@@ -73,7 +72,7 @@ class DataKategoriController extends Controller
         $kategori = Kategori::findOrFail($id);
         return view('adminpage.components.dataKategori.edit', [
             'kategori' => $kategori
-           
+
         ]);
     }
 
@@ -86,7 +85,7 @@ class DataKategoriController extends Controller
      */
     public function update(Request $request, $id)
     {
-        
+
         $rules = [
             'nama' => 'required|max:255',
         ];
@@ -96,7 +95,6 @@ class DataKategoriController extends Controller
         Kategori::where('id', $id)->update($validateData);
 
         return redirect('/data-kategori')->with('berhasil', 'Data Kategori Telah Diubah!');
-
     }
 
     /**
@@ -107,16 +105,17 @@ class DataKategoriController extends Controller
      */
     public function destroy($id)
     {
-       Kategori::destroy($id);
+        Kategori::destroy($id);
         return redirect('/data-kategori')->with('berhasil', 'Data Kategori Telah Dihapus!');
     }
 
-    public function list(Kategori $kategori) {
+    public function list(Kategori $kategori)
+    {
         $kategori = Kategori::findOrFail($kategori->id);
-        $produks=Produk::where('kategori_id', $kategori->id)->get();
+        $produks = Produk::where('kategori_id', $kategori->id)->get();
         return view('adminpage.components.dataKategori.list', [
-            'produks'=>$produks,
-            'kategori'=>$kategori
+            'produks' => $produks,
+            'kategori' => $kategori
         ]);
     }
 }

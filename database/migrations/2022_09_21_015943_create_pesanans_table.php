@@ -15,10 +15,10 @@ return new class extends Migration
     {
         Schema::create('pesanans', function (Blueprint $table) {
             $table->id();
-            $table->string('total_produk');
-            $table->string('total_harga');
-            $table->string('status');
-            $table->string('bukti_pembayaran');
+            $table->foreignId('produk_id');
+            $table->foreignId('checkout_id');
+            $table->integer('kuantitas');
+            $table->double('sub_total');
             $table->timestamps();
         });
     }

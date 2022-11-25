@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('deskripsi');
             $table->string('harga');
             $table->string('stock');
+            $table->integer('berat');
             $table->string('foto');
             $table->timestamps();
         });

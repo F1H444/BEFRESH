@@ -11,21 +11,21 @@
 
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+        rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+        rel="stylesheet">
 
     <!-- Css Styles -->
-    <link rel="stylesheet" href="{{asset('assets/css/bootstrap.min.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/flaticon.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/barfiller.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/magnific-popup.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/font-awesome.min.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/elegant-icons.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/nice-select.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/owl.carousel.min.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/slicknav.min.css')}}" type="text/css">
-    <link rel="stylesheet" href="{{asset('assets/css/style.css')}}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/bootstrap.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/flaticon.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/barfiller.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/magnific-popup.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/font-awesome.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/elegant-icons.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/nice-select.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/owl.carousel.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/slicknav.min.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" type="text/css">
 </head>
 
 <body>
@@ -38,21 +38,23 @@
     <div class="offcanvas-menu-wrapper">
         <div class="offcanvas__cart">
             <div class="offcanvas__cart__links">
-                <a href="#" class="search-switch"><img src="assets/img/icon/search.png" alt=""></a>
+                <a href="#" class="search-switch"><img src="{{ asset('assets/img/icon/search.png') }}"
+                        alt=""></a>
                 <a href="#"><img src="img/icon/heart.png" alt=""></a>
             </div>
             <div class="offcanvas__cart__item">
-                <a href="#"><img src="assets/img/icon/cart.png" alt=""> <span>0</span></a>
+                <a href="#"><img src="{{ asset('assets/img/icon/cart.png') }}" alt=""> <span>0</span></a>
                 <div class="cart__price">Cart: <span>$0.00</span></div>
             </div>
         </div>
         <div class="offcanvas__logo">
-            <a href="./index.html"><img src="assets/img/logobakery1.png"  width="120px" height="72px" alt=""></a>
+            <a href="./index.html"><img src="{{ asset('assets/img/logobakery1.png') }}" width="120px" height="72px"
+                    alt=""></a>
         </div>
         <div id="mobile-menu-wrap"></div>
         <div class="offcanvas__option">
             <ul>
-                    
+
                 <li><a href="#">Sign in</a> <span class="arrow_carrot-down"></span></li>
             </ul>
         </div>
@@ -73,21 +75,23 @@
     @include('landingpage.partials.footer')
     <!-- Footer Section End -->
 
-<!-- Search Begin -->
-@include('landingpage.partials.search')
-<!-- Search End -->
+    <!-- Search Begin -->
+    @include('landingpage.partials.search')
+    <!-- Search End -->
 
-<!-- Js Plugins -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-<script src="{{asset('assets/js/jquery-3.3.1.min.js')}}"></script>
-<script src="{{asset('assets/js/bootstrap.min.js')}}"></script>
-<script src="{{asset('assets/js/jquery.nice-select.min.js')}}"></script>
-<script src="{{asset('assets/js/jquery.barfiller.js')}}"></script>
-<script src="{{asset('assets/js/jquery.magnific-popup.min.js')}}"></script>
-<script src="{{asset('assets/js/jquery.slicknav.js')}}"></script>
-<script src="{{asset('assets/js/owl.carousel.min.js')}}"></script>
-<script src="{{asset('assets/js/jquery.nicescroll.min.js')}}"></script>
-<script src="{{asset('assets/js/main.js')}}"></script>
+    <!-- Js Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous">
+    </script>
+    <script src="{{ asset('assets/js/jquery-3.3.1.min.js') }}"></script>
+    <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.nice-select.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.barfiller.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.magnific-popup.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.slicknav.js') }}"></script>
+    <script src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('assets/js/jquery.nicescroll.min.js') }}"></script>
+    <script src="{{ asset('assets/js/main.js') }}"></script>
 </body>
 
 </html>

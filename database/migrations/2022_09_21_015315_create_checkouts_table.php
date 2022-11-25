@@ -15,8 +15,15 @@ return new class extends Migration
     {
         Schema::create('checkouts', function (Blueprint $table) {
             $table->id();
-            $table->string('alamat');
-            $table->string('kode_pos');
+            $table->foreignId('user_id');
+            $table->foreignId('alamat_id');
+            $table->enum('status', ['Pending', 'Dikirim', 'Diterima'])->default('Pending');
+            $table->enum('courier', ['jne', 'tiki', 'pos']);
+            $table->string('layanan');
+            $table->double('total');
+            $table->double('ongkir');
+            $table->integer('estimasi');
+            $table->text('catatan')->nullable();
             $table->timestamps();
         });
     }

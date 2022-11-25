@@ -1,9 +1,23 @@
-{{-- @dd($produk) --}}
 @extends('landingpage.layouts.main')
 @section('container')
+    <style>
+        .addBtn {
+            background-color: #dda5a5;
+        }
+    </style>
     <!-- Shop Details Section Begin -->
     <section class="product-details spad my-5">
         <div class="container">
+            @if (session('success'))
+                <div class="alert alert-success mb-3 col-lg-10" role="alert">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger mb-3 col-lg-10" role="alert">
+                    {{ session('error') }}
+                </div>
+            @endif
             <div class="row">
                 <div class="col-lg-6">
                     <div class="product__details__img">
@@ -23,16 +37,20 @@
                         </ul>
                         <div class="product__details__option">
                             <div class="quantity">
-                                <div class="pro-qty">
-                                    <input type="text" value="2">
-                                </div>
+                                <form action="/cart/{{ $produk->id }}" method="post" autocomplete="off">
+                                    @csrf
+                                    <input type="hidden" name="type" value="single">
+                                    <input type="number" name="kuantitas" id="kuantitas" value="0" min="0"
+                                        max="{{ $produk->stock }}"><br>
+                                    <button type="submit" class="btn addBtn text-light mt-2"><i class="fa fa-shopping-cart"
+                                            aria-hidden="true"></i> Masukkan Keranjang</button>
+                                </form>
                             </div>
-                            <a href="/cart" class="primary-btn">Add to cart</a>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </section>
     <!-- Shop Details Section End -->
