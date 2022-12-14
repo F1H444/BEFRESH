@@ -5,7 +5,7 @@
                 <h5 class="modal-title" id="exampleModalLabel"><b>Daftar Alamat (Sekitar Surabaya)</b></h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <form action="/daftar-alamat" method="post">
+            <form action="/daftar-alamat" method="POST">
                 @csrf
                 <div class="modal-body">
                     <div class="row">

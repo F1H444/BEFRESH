@@ -19,7 +19,22 @@ class CheckoutController extends Controller
         return view('landingpage.checkout', [
             'keranjangs' => $keranjangs,
             'total' => $total,
-            // 'daftar_alamats' => $daftar_alamats,
+            'daftar_alamats' => $daftar_alamats,
+        ]);
+    }
+
+    public function pembayaran(Request $request)
+    {
+        $keranjangs = Keranjang::where('user_id', auth()->user()->id)->with(['produk', 'user'])->get();
+        $total = 0;
+        foreach ($keranjangs as $keranjang) {
+            $total += $keranjang->subtotal;
+        }
+        $daftar_alamats = Alamat::with(['user'])->find($request->daftar_alamat_id);
+        return view('landingpage.pembayaran', [
+            'keranjangs' => $keranjangs,
+            'daftar_alamats' => $daftar_alamats,
+            'total' => $total
         ]);
     }
 }

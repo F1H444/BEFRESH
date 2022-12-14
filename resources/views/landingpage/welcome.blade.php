@@ -101,7 +101,7 @@
                                 <h6><a href="/produk/{{ $kue->id }}">{{ $kue->nama }}</a></h6>
                                 <div class="product__item__price">Rp. {{ number_format($kue->harga) }}</div>
                                 <div class="cart_add">
-                                    <a href="/cart">Add to cart</a>
+                                    <a href="/shop">See Product</a>
                                 </div>
                             </div>
                         </div>

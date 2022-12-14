@@ -90,4 +90,7 @@ Route::delete('/cart/hapus/{keranjang:id}', [KeranjangController::class, 'hapus'
 
 Route::post('/checkout/cek_ongkir', [OngkirController::class, 'cost'])->middleware('auth');
 
+Route::post('/pembayaran', [CheckoutController::class, 'pembayaran'])->middleware('auth');
+
 Route::resource('/daftar-alamat', DaftarAlamatController::class)->middleware('auth');
+

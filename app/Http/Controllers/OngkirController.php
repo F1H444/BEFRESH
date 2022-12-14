@@ -15,7 +15,7 @@ class OngkirController extends Controller
         $keranjang = Keranjang::where('user_id', auth()->user()->id)->with(['produk'])->get();
         $weight = 0;
         foreach ($keranjang as $item) {
-            $weight += $item->barang->berat * $item->kuantitas;
+            $weight += $item->produk->berat * $item->kuantitas;
         }
         $response = Http::post('https://api.rajaongkir.com/starter/cost', [
             'key' => getenv('RAJA_ONGKIR_API_KEY'),
