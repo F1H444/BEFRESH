@@ -15,8 +15,10 @@ return new class extends Migration
     {
         Schema::create('alamats', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id');
             $table->string('nama_penerima');
             $table->string('alamat');
+            $table->string('no_hp');
             $table->string('kode_pos');
             $table->timestamps();
         });

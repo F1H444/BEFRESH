@@ -47,6 +47,7 @@ class DataKueController extends Controller
         $validateData = $request->validate([
             'nama' => 'required|max:255',
             'harga' => 'required|numeric',
+            'berat' => 'required|numeric',
             'stock' => 'required|numeric',
             'foto' => 'required|image|mimes:jpeg,png,jpg|file|max:2048',
             'kategori_id' => 'required',
@@ -103,6 +104,7 @@ class DataKueController extends Controller
         $rules = [
             'nama' => 'required|max:255',
             'harga' => 'required|numeric',
+            'berat' => 'required|numeric',
             'stock' => 'required|numeric',
             'kategori_id' => 'required',
             'deskripsi' => 'required'

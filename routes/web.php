@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Controllers\AdminDashboardController;
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\DaftarAlamatController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DataKategoriController;
 use App\Http\Controllers\DataKueController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\OngkirController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ProfileController;
@@ -80,5 +83,11 @@ Route::get('/produk/{produk:id}', [ProdukController::class, 'index']);
 Route::post('/cart/{produk:id}', [KeranjangController::class, 'addToCart'])->middleware('auth');
 Route::get('/cart', [KeranjangController::class, 'index'])->middleware('auth');
 
+Route::get('/checkout', [CheckoutController::class, 'index'])->middleware('auth');
+
 Route::post('/cart/{keranjang:id}/update', [KeranjangController::class, 'updateCart'])->middleware('auth');
 Route::delete('/cart/hapus/{keranjang:id}', [KeranjangController::class, 'hapus'])->middleware('auth');
+
+Route::post('/checkout/cek_ongkir', [OngkirController::class, 'cost'])->middleware('auth');
+
+Route::resource('/daftar-alamat', DaftarAlamatController::class)->middleware('auth');

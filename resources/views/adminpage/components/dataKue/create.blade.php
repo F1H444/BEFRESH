@@ -22,6 +22,13 @@
               <input type="text" class="form-control" id="nama_kue" name="nama">
             </div>
             <div class="mb-3">
+              <label for="berat" class="form-label">Berat</label>
+              <input type="number" class="form-control" id="berat" name="berat">
+              <div class="input-group-append">
+                <span class="input-group-text">.00</span>
+              </div>
+            </div>
+            <div class="mb-3">
               <label for="harga" class="form-label">Harga</label>
               <input type="text" class="form-control" id="harga" name="harga">
             </div>
