@@ -129,8 +129,9 @@ ol {
 
 .set-bg {
   background-repeat: no-repeat;
-  background-size: cover;
-  background-position: top center;
+  /* background-size: cover; */
+  /* background-position: top center; */
+  width: 100%;
 }
 
 .spad {
@@ -1130,7 +1131,7 @@ ol {
   top: 0;
   width: 1px;
   height: 165px;
-  background: rgba(255, 255, 255, 0.1);
+  /* background: rgba(255, 255, 255, 0.1); */
   content: "";
 }
 .footer__widget h6 {
@@ -1157,7 +1158,7 @@ ol {
   top: 0;
   width: 1px;
   height: 165px;
-  background: rgba(255, 255, 255, 0.1);
+  /* background: rgba(255, 255, 255, 0.1); */
   content: "";
 }
 .footer__about .footer__logo {

@@ -1,23 +1,23 @@
 <footer class="footer set-bg" data-setbg="{{ asset('assets/img/footer-bg.jpg') }}">
     <div class="container">
         <div class="row">
-            <div class="col-lg-4 col-md-6 col-sm-6">
+            <div class="col-lg-6 col-md-6 col-sm-6">
                 <div class="footer__widget">
                     <h6>WORK HOURS</h6>
                     <ul>
                         <li>Senin - Jumat: 08:00 – 21.00 pm</li>
                         <li>Sabtu - Minggu: 09:00 – 19.00</li>
-                        
+
                     </ul>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 col-sm-6">
+            <div class="col-lg-6 col-md-6 col-sm-6">
                 <div class="footer__about">
                     <div class="footer__logo">
-                        <a href="#"><img src="{{ asset('assets/img/logobakery1.png')}}" width="120px" height="72px"alt=""></a>
+                        <a href="#"><img src="{{ asset('assets/img/logobakery1.png') }}" width="120px"
+                                height="72px"alt=""></a>
                     </div>
-                    <p>Lorem ipsum dolor amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-                    labore dolore magna aliqua.</p>
+                    <p>Make Cake and Pastry with love!.</p>
                     <div class="footer__social">
                         <a href="#"><i class="fa fa-facebook"></i></a>
                         <a href="#"><i class="fa fa-twitter"></i></a>
@@ -26,7 +26,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4 col-md-6 col-sm-6">
+            {{-- <div class="col-lg-4 col-md-6 col-sm-6">
                 <div class="footer__newslatter">
                     <h6>Subscribe</h6>
                     <p>Get latest updates and offers.</p>
@@ -35,7 +35,7 @@
                         <button type="submit"><i class="fa fa-send-o"></i></button>
                     </form>
                 </div>
-            </div>
+            </div> --}}
         </div>
     </div>
     {{-- <div class="copyright">

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DaftarAlamatController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DataKategoriController;
@@ -9,6 +10,8 @@ use App\Http\Controllers\DataKueController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\OngkirController;
+use App\Http\Controllers\PaymentCallbackController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ProfileController;
@@ -44,9 +47,9 @@ Route::get('/about', function () {
 Route::get('/shop', [DashboardUserController::class, 'shop']);
 Route::get('/shop/{kategori:id}', [DashboardUserController::class, 'kproduk']);
 
-Route::get('/contact', function () {
-    return view('landingpage.contact');
-});
+// Route::get('/contact', function () {
+//     return view('landingpage.contact');
+// });
 
 Route::get('/cart', function () {
     return view('landingpage.cart');
@@ -94,3 +97,9 @@ Route::post('/pembayaran', [CheckoutController::class, 'pembayaran'])->middlewar
 
 Route::resource('/daftar-alamat', DaftarAlamatController::class)->middleware('auth');
 
+Route::post('/checkout/charger', [CheckoutController::class, 'charger'])->name('checkout.charger')->middleware('auth');
+
+Route::get('/pesanan', [PesananController::class, 'index'])->middleware('auth');
+Route::get('/pesanan/{checkout:id}', [PesananController::class, 'detailPesanan'])->middleware('auth');
+Route::post('payments/midtrans-notification', [PaymentCallbackController::class, 'receive']);
+Route::resource('/contact', ContactController::class)->middleware('auth');

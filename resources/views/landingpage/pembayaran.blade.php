@@ -83,9 +83,10 @@
     </script>
     <script>
         $('#bayar').on('click', function(e) {
-            const pesan = $('.pesan');
+            console.log('tes');
             e.preventDefault();
             $.ajax({
+                url: "{{ route('checkout.charger') }}",
                 method: "POST",
                 headers: {
                     'X-CSRF-TOKEN': "{{ csrf_token() }}"
@@ -102,9 +103,9 @@
                     snap.pay(response.snap_token, {
                         onSuccess: function(result) {
                             console.log(result);
-                            // window.location.href = '/pesanan'
+                            window.location.href = '/pesanan'
                         }
-                    })
+                    });
                 }
             })
         })

@@ -9,4 +9,14 @@ class Pesanan extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
+
+    public function produk()
+    {
+        return $this->belongsTo(Produk::class);
+    }
+
+    public function checkout()
+    {
+        return $this->belongsTo(Checkout::class);
+    }
 }

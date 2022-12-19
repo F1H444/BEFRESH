@@ -38,6 +38,10 @@
                                 <a href="/cart"><img src="{{ asset('assets/img/icon/cart.png') }}" alt="">
                                 </a>
                             </div>
+                            <a href="/pesanan" class="text-dark">
+                                <i class="fa fa-list-alt ms-3" style="font-size: 30px; transform:translateY(8px)"
+                                    aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
