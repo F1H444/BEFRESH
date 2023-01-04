@@ -28,6 +28,12 @@ class CreateSnapTokenService extends Midtrans
                 'name' => $pesanan->produk->nama
             ]);
         }
+        array_push($produks, [
+            'id' => $this->checkout->id,
+            'price' => 7000,
+            'quantity' => 1,
+            'name' => "ongkir"
+        ]);
         $params = [
             'transaction_details' => [
                 'order_id' => $this->checkout->id,

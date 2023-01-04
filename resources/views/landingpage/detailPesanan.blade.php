@@ -93,7 +93,6 @@
                         console.log(result);
                         window.location.href = '/pesanan'
                     }
-                    window.location.href = '/pesanan'
                 });
             })
         </script>

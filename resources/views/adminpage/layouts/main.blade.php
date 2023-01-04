@@ -2,71 +2,78 @@
 <html lang="en">
 
 <head>
-    <!-- Required meta tags -->
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
     <title>Admin Page</title>
-    <!-- plugins:css -->
-    <link rel="stylesheet" href="{{ asset('assets_admin/vendors/mdi/css/materialdesignicons.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets_admin/vendors/css/vendor.bundle.base.css') }}">
-    <!-- endinject -->
-    <!-- Plugin css for this page -->
-    <link rel="stylesheet" href="{{ asset('assets_admin/vendors/jvectormap/jquery-jvectormap.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets_admin/vendors/flag-icon-css/css/flag-icon.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets_admin/vendors/owl-carousel-2/owl.carousel.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets_admin/vendors/owl-carousel-2/owl.theme.default.min.css') }}">
-    <!-- End plugin css for this page -->
-    <!-- inject:css -->
-    <!-- endinject -->
-    <!-- Layout styles -->
-    <link rel="stylesheet" href="{{ asset('assets_admin/css/style.css') }}">
-    {{-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous"> --}}
-    <!-- End layout styles -->
-    <link rel="shortcut icon" href="{{ asset('assets_admin/images/favicon.png') }}" />
+    <meta content="" name="description">
+    <meta content="" name="keywords">
+
+    <!-- Favicons -->
+    <link href="{{ asset('assets_adminR/img/favicon.png') }}" rel="icon">
+    <link href="{{ asset('assets_adminR/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="{{ asset('assets_adminR/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets_adminR/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets_adminR/vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets_adminR/vendor/quill/quill.snow.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets_adminR/vendor/quill/quill.bubble.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets_adminR/vendor/remixicon/remixicon.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets_adminR/vendor/simple-datatables/style.css') }}" rel="stylesheet">
+
+    <!-- Template Main CSS File -->
+    <link href="{{ asset('assets_adminR/css/style.css') }}" rel="stylesheet">
+
+    <!-- =======================================================
+  * Template Name: NiceAdmin - v2.5.0
+  * Template URL: https://bootstrapmade.com/nice-admin-bootstrap-admin-html-template/
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
 </head>
 
 <body>
-    <div class="container-scroller">
-        <!-- partial:partials/_sidebar.html -->
-        @include('adminpage.partials.sidebar')
-        <!-- partial -->
-        <div class="container-fluid page-body-wrapper">
-            <!-- partial:partials/_navbar.html -->
-            @include('adminpage.partials.navbar')
-            <!-- partial -->
-            <div class="main-panel">
-                @yield('container')
-                <!-- content-wrapper ends -->
-                <!-- partial:partials/_footer.html -->
-                {{-- @include('adminpage.partials.footer') --}}
-                <!-- partial -->
-            </div>
-            <!-- main-panel ends -->
-        </div>
-        <!-- page-body-wrapper ends -->
-    </div>
-    <!-- container-scroller -->
-    <!-- plugins:js -->
-    {{-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script> --}}
-    <script src="{{ asset('assets_admin/vendors/js/vendor.bundle.base.js') }}"></script>
-    <!-- endinject -->
-    <!-- Plugin js for this page -->
-    <script src="{{ asset('assets_admin/vendors/chart.js/Chart.min.js') }}"></script>
-    <script src="{{ asset('assets_admin/vendors/progressbar.js/progressbar.min.js') }}"></script>
-    <script src="{{ asset('assets_admin/vendors/jvectormap/jquery-jvectormap.min.js') }}"></script>
-    <script src="{{ asset('assets_admin/vendors/jvectormap/jquery-jvectormap-world-mill-en.js') }}"></script>
-    <script src="{{ asset('assets_admin/vendors/owl-carousel-2/owl.carousel.min.js') }}"></script>
-    <!-- End plugin js for this page -->
-    <!-- inject:js -->
-    <script src="{{ asset('assets_admin/js/off-canvas.js') }}"></script>
-    <script src="{{ asset('assets_admin/js/hoverable-collapse.js') }}"></script>
-    <script src="{{ asset('assets_admin/js/misc.js') }}"></script>
-    <script src="{{ asset('assets_admin/js/settings.js') }}"></script>
-    <script src="{{ asset('assets_admin/js/todolist.js') }}"></script>
-    <!-- endinject -->
-    <!-- Custom js for this page -->
-    <script src="{{ asset('assets_admin/js/dashboard.js') }}"></script>
-    <!-- End custom js for this page -->
+
+    <!-- ======= Header ======= -->
+    @include('adminpage.partials.navbar')
+    <!-- End Header -->
+
+    <!-- ======= Sidebar ======= -->
+    @include('adminpage.partials.sidebar')
+    <!-- End Sidebar-->
+
+    <main id="main" class="main">
+        @yield('container')
+    </main><!-- End #main -->
+
+    <!-- ======= Footer ======= -->
+    @include('adminpage.partials.footer')
+    <!-- End Footer -->
+
+    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
+            class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Vendor JS Files -->
+    <script src="{{ asset('assets_adminR/vendor/apexcharts/apexcharts.min.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('assets/css/font-awesome.min.css') }}" type="text/css">
+    <script src="{{ asset('assets_adminR/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets_adminR/vendor/chart.js/chart.umd.js') }}"></script>
+    <script src="{{ asset('assets_adminR/vendor/echarts/echarts.min.js') }}"></script>
+    <script src="{{ asset('assets_adminR/vendor/quill/quill.min.js') }}"></script>
+    <script src="{{ asset('assets_adminR/vendor/simple-datatables/simple-datatables.js') }}"></script>
+    <script src="{{ asset('assets_adminR/vendor/tinymce/tinymce.min.js') }}"></script>
+    <script src="{{ asset('assets_adminR/vendor/php-email-form/validate.js') }}"></script>
+
+    <!-- Template Main JS File -->
+    <script src="{{ asset('assets_adminR/js/main.js') }}"></script>
+
 </body>
 
 </html>

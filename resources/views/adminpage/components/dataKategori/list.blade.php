@@ -5,7 +5,7 @@
             <div class="card-body">
                 <h4 class="card-title">Data {{ $kategori->nama }}</h4>
                 <div class="table-responsive">
-                    <table class="table table-bordered text-light">
+                    <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th> No </th>
@@ -23,14 +23,14 @@
                                     <td> {{ $produk->harga }} </td>
                                     <td> {{ $produk->stock }} </td>
                                     <td>
-                                        <div class="row d-flex justify-content-around">
+                                        <div class="d-flex">
                                             <form action="/data-kategori/{{ $kategori->id }}" method="post">
                                                 @method('delete')
                                                 @csrf
                                                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                             </form>
                                             <a href="/data-kue/{{ $produk->id }}/edit"
-                                                class="btn btn-success btn-sm">Edit</a>
+                                                class="btn btn-success ms-2 btn-sm">Edit</a>
                                         </div>
                                     </td>
                                 </tr>

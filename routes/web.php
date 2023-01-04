@@ -103,3 +103,13 @@ Route::get('/pesanan', [PesananController::class, 'index'])->middleware('auth');
 Route::get('/pesanan/{checkout:id}', [PesananController::class, 'detailPesanan'])->middleware('auth');
 Route::post('payments/midtrans-notification', [PaymentCallbackController::class, 'receive']);
 Route::resource('/contact', ContactController::class)->middleware('auth');
+
+Route::post('/changeStatus/{checkout:id}', [PesananController::class, 'changeStatus'])->middleware('auth');
+
+Route::get('/pesanan-admin/belum-dibayar', [PesananController::class, 'belumDibayar']);
+Route::get('/pesanan-admin/menunggu-konfirmasi', [PesananController::class, 'menungguKonfirmasi']);
+Route::get('/pesanan-admin/diproses', [PesananController::class, 'diproses']);
+Route::get('/pesanan-admin/dikirim', [PesananController::class, 'dikirim']);
+Route::get('/pesanan-admin/selesai', [PesananController::class, 'selesai']);
+Route::get('/pesanan-admin/dibatalkan', [PesananController::class, 'dibatalkan']);
+Route::get('/pesanan/admin/{checkout:id}', [PesananController::class, 'detailPesananAdmin']);

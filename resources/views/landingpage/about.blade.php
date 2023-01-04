@@ -31,7 +31,11 @@
                             <span>About Manvey Bakery</span>
                             <h2>Cakes and bakes from the house of Queens!</h2>
                         </div>
-                        <p>Manvey Bakery is a Korean Bakery shop chain in Surabaya. </p>
+                        <p>Manvey Bakery has established an innovative bakery shop that provides various delicious  bread and cake since june 2022
+                        </p>
+                        <p>The sweetness smell of bread and cake tumbled out around to precise shop visitors. bakery product will be prepared on a daily basis in order to make a delicious taste. High quality of ingredients are retrieved but still affordable  price.</p>
+                        <p>The location of Mnanvey Bakey at Jalan Tandes Lor 3 Nomor 2.</p>
+                        <p>Manvey Bakery has variation taste and kind of bakery product such as bread, cake, pastry, traditional snack and others. Now on, our product are provided online delivery to reach satisfaction of comfort anaywhere and anytime</p>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-6">

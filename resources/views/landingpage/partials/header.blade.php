@@ -6,9 +6,8 @@
                     <div class="header__top__inner">
                         <div class="header__top__left">
                             <ul>
-
                                 @guest
-                                    <li><a href="/login">Sign in</a> <span class="arrow_carrot-down"></span></li>
+                                    <li><a href="/login" class="btn text-light fw-bold" style="background-color: #dda5a5;">Sign in</a></li>
                                 @endguest
                                 @auth
                                     <li>

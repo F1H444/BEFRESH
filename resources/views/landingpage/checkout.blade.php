@@ -42,7 +42,6 @@
                         <p class="text-muted">Kami Tidak Memproses Pesanan diluar Surabaya, Harap Memeriksa Kembali
                             Alamat
                             Yang Anda Masukkan!</p>
-                        <p class="text-muted">Diluar Itu, Bukan Tanggung Jawab Kami!</p>
                         <button type="button" class="btn btn-success mt-4" data-bs-toggle="modal"
                             data-bs-target="#daftarAlamat">
                             <i class="fa fa-plus" aria-hidden="true"></i> Tambah Daftar Alamat
@@ -67,29 +66,13 @@
                                     </div>
                                 @endif
 
-                                <div class="col-lg-12 d-flex flex-column mb-3">
-                                    <label for="">Ekspedia</label>
-                                    <select class="form-select" name="courier" id="courier">
-                                        <option selected>-- Pilih Ekspedia --</option>
-                                        <option value="jne">JNE</option>
-                                        <option value="tiki">TIKI</option>
-                                        <option value="pos">POS</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-lg-12 d-flex flex-column mb-3">
-                                    <label for="">Layanan</label>
-                                    <select class="form-select" name="layanan" id="layanan">
-                                        <option selected>-- Pilih Layanan --</option>
-                                    </select>
-                                </div>
-
-                                <div class="col-lg-12 d-flex flex-column">
+                                <div class="col-lg-12 d-flex flex-column mt-4">
                                     <label for="catatan" class="form-label">Catatan :</label>
                                     <textarea class="form-control" id="catatan" name="catatan" rows="3" style="resize: none"></textarea>
                                 </div>
-                                <input type="hidden" name="ongkir" />
-                                <input type="hidden" name="estimasi" />
+                                <input type="hidden" name="courier" value="manvey_bakery" />
+                                <input type="hidden" name="ongkir" value="7000" />
+                                <input type="hidden" name="estimasi" value="1" />
                             </div>
                     </div>
 
@@ -104,7 +87,7 @@
                                 @endforeach
                             </ul>
                             <ul class="checkout__total__all">
-                                <li>Shipping <span id="ongkir">0</span></li>
+                                <li>Shipping <span id="ongkir">Rp. 7,000</span></li>
                                 <li>Total <span id="total">Rp. {{ number_format($total) }}</span></li>
                             </ul>
 
@@ -123,7 +106,7 @@
     <script src="https://code.jquery.com/jquery-1.12.4.js" integrity="sha256-Qw82+bXyGq6MydymqBxNPYTaUXXq7c8v3CwiYwLLNXU="
         crossorigin="anonymous"></script>
     <script>
-        $('#courier').on('change', function(e) {
+        $('#daftar_alamat_id').on('change', function(e) {
             console.log('tes');
             const inp = $('#layanan')
             const ongkir = $('#ongkir')

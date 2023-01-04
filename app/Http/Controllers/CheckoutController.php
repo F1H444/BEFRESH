@@ -51,7 +51,6 @@ class CheckoutController extends Controller
         $data = $request->validate([
             'daftar_alamat_id' => 'required',
             'courier' => 'required',
-            'layanan' => 'required',
             'catatan' => 'string|nullable',
             'ongkir' => 'required',
             'estimasi' => 'required',

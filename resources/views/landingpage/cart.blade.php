@@ -23,7 +23,7 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Product</th>
+                                    <th>Items</th>
                                     <th>Quantity</th>
                                     <th>Total</th>
                                     <th></th>

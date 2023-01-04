@@ -55,8 +55,12 @@
                                         </tbody>
                                         <tfoot>
                                             <tr>
+                                                <td colspan="3" class="text-center">Ongkos Kirim</td>
+                                                <td>Rp. 7,000</td>
+                                            </tr>
+                                            <tr>
                                                 <td colspan="3" class="text-center">Total</td>
-                                                <td>Rp. {{ number_format($total) }}</td>
+                                                <td>Rp. {{ number_format($total + 7000) }}</td>
                                             </tr>
                                         </tfoot>
                                     </table>

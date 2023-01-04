@@ -10,8 +10,8 @@
                     @csrf
                     <div class="mb-3">
                         <div class="form-group">
-                            <label for="exampleSelectGender">Kategori</label>
-                            <select class="form-control text-white" name="kategori_id">
+                            <label for="exampleSelectGender" class="mb-1">Kategori</label>
+                            <select class="form-control" name="kategori_id">
                                 @foreach ($kategoris as $kategori)
                                     @if (old('kategori_id', $produk->kategori_id) == $kategori->id)
                                         <option value="{{ $kategori->id }}" selected>{{ $kategori->nama }}</option>
@@ -30,14 +30,17 @@
                     </div>
                     <div class="mb-3">
                         <label for="berat" class="form-label">Berat</label>
-                        <input type="number" class="form-control text-light" id="berat" name="berat"
+                        <input type="number" class="form-control" id="berat" name="berat"
                             value="{{ old('berat', $produk->berat) }}">
                         <div class="input-group-append">
-                            <span class="input-group-text text-light">Gram</span>
+                            <span class="input-group-text">Gram</span>
                         </div>
                     </div>
                     <div class="mb-3">
                         <label for="harga" class="form-label">Harga</label>
+                        <div class="input-group-append">
+                            <span class="input-group-text">Rp.</span>
+                        </div>
                         <input type="text" class="form-control" id="harga" name="harga"
                             value="{{ old('harga', $produk->harga) }}">
                     </div>

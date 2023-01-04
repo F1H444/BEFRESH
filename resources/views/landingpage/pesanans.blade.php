@@ -22,21 +22,62 @@
                                 <td>{{ $checkout->alamat->nama_penerima }}</td>
                                 <td>{{ $checkout->alamat->alamat }}, Surabaya</td>
                                 <td>Rp. {{ number_format($checkout->total) }}</td>
-                                @if ($checkout->payment_status == '1')
+                                @if ($checkout->payment_status == '1' && $checkout->status == '5')
+                                    <td>
+                                        <h5><span class="badge bg-danger">Dibatalkan</span></h5>
+                                    </td>
+                                @elseif ($checkout->payment_status == '1')
                                     <td>
                                         <h5><span class="badge bg-warning">Belum Dibayar</span></h5>
                                     </td>
                                 @elseif($checkout->payment_status == '2')
-                                    <td>
-                                        <h5><span class="badge bg-success">Sudah Dibayar</span></h5>
-                                    </td>
+                                    @if ($checkout->status == '1')
+                                        <td>
+                                            <h5><span class="badge bg-dark">Menunggu Konfirmasi</span></h5>
+                                        </td>
+                                    @elseif($checkout->status == '2')
+                                        <td>
+                                            <h5><span class="badge bg-secondary">Diproses</span></h5>
+                                        </td>
+                                    @elseif($checkout->status == '3')
+                                        <td>
+                                            <h5><span class="badge bg-info text-light">Dikirim</span></h5>
+                                        </td>
+                                    @elseif($checkout->status == '4')
+                                        <td>
+                                            <h5><span class="badge bg-success">Selesai</span></h5>
+                                        </td>
+                                    @endif
                                 @else
                                     <td>
-                                        <h5><span class="badge bg-danger">Dibatalkan</span></h5>
+                                        <h5><span class="badge bg-danger">Kadaluarsa</span></h5>
                                     </td>
                                 @endif
-                                <td>
-                                    <a href="/pesanan/{{ $checkout->id }}" class="btn btn-primary">Detail</a>
+                                <td class="d-flex justify-content-center">
+                                    @if ($checkout->payment_status != '3' && $checkout->status != '5')
+                                        <a href="/pesanan/{{ $checkout->id }}" class="btn btn-primary">Detail</a>
+                                    @endif
+                                    @if ($checkout->status == '5' || $checkout->payment_status == '3' || $checkout->status == '4')
+                                        <form action="/changeStatus/{{ $checkout->id }}" method="post" class="ms-2">
+                                            @csrf
+                                            <input type="hidden" name="action" value="hapus">
+                                            <button type="submit" class="btn btn-danger">Hapus</button>
+                                        </form>
+                                    @endif
+                                    @if ($checkout->payment_status == '1' && $checkout->status != '5')
+                                        <form action="/changeStatus/{{ $checkout->id }}" method="post" class="ms-2">
+                                            @csrf
+                                            <input type="hidden" name="action" value="batal">
+                                            <button type="submit" class="btn btn-danger">Batalkan</button>
+                                        </form>
+                                    @endif
+                                    @if ($checkout->status == '3')
+                                        <form action="/changeStatus/{{ $checkout->id }}" method="post" class="ms-2">
+                                            @csrf
+                                            <input type="hidden" name="action" value="terima">
+                                            <button type="submit" class="btn btn-success">Diterima</button>
+                                        </form>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach
