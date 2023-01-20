@@ -53,7 +53,6 @@
                                                 <textarea placeholder="Message" name="pesan"></textarea>
                                             </div>
                                         </div>
-
                                 </div>
                             </div>
                             <div class="card-footer">

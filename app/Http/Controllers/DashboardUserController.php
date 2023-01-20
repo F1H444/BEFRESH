@@ -4,27 +4,40 @@ namespace App\Http\Controllers;
 
 use App\Models\Produk;
 use App\Models\Kategori;
+use App\Models\ProdukRating;
 use Illuminate\Http\Request;
 
 class DashboardUserController extends Controller
 {
-    public function shop() {
+    public function shop()
+    {
         $produks = Produk::with(['kategori'])->latest()->get();
+        $produks = $produks->map(function ($produk) {
+            $produkRatings = ProdukRating::where('produk_id', '=', $produk->id)->get();
+            if ($produkRatings->count() == 0) {
+                $produk->rating = 0;
+            } else {
+                $rating = $produkRatings->sum('rating') / $produkRatings->count();
+                $produk->rating = $rating;
+            }
+            return $produk;
+        });
         $kategoris = Kategori::all();
         return view('landingpage.shop', [
-            'produks'=>$produks,
-            'kategoris'=>$kategoris,
-            'title'=>'Semua Produk'
+            'produks' => $produks,
+            'kategoris' => $kategoris,
+            'title' => 'Semua Produk'
         ]);
     }
 
-    public function kproduk(Kategori $kategori) {
+    public function kproduk(Kategori $kategori)
+    {
         $produks = Produk::where('kategori_id', $kategori->id)->get();
         $kategoris = Kategori::all();
         return view('landingpage.shop', [
-            'produks'=>$produks,
-            'kategoris'=>$kategoris,
-            'title'=>$kategori->nama
+            'produks' => $produks,
+            'kategoris' => $kategoris,
+            'title' => $kategori->nama
         ]);
     }
 }

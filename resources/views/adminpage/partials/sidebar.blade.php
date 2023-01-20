@@ -62,14 +62,14 @@
         </li><!-- End Komentar Page Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="pages-faq.html">
+            <a class="nav-link collapsed" href="/rating-produk">
                 <i class="bi bi-star"></i>
                 <span>Rating</span>
             </a>
         </li><!-- End Rating Page Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="pages-contact.html">
+            <a class="nav-link collapsed" href="/seluruh-pesan">
                 <i class="bi bi-envelope"></i>
                 <span>Pesan</span>
             </a>

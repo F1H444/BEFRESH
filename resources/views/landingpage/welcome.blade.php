@@ -5,14 +5,14 @@
             <div class="hero__item set-bg " data-setbg="assets/img/hero/hero-1.jpg">
                 <div class="container">
                     <div class="row d-flex justify-content-center">
-                        
+
                     </div>
                 </div>
             </div>
 
         </div>
     </section>
-    
+
     <!-- Categories Section Begin -->
     <div class="categories mt-5">
         <div class="container">
@@ -47,7 +47,9 @@
                                 </div>
                             </div>
                             <div class="product__item__text">
-                                <h6><a href="/produk/{{ $kue->id }}">{{ $kue->nama }}</a></h6>
+                                <h6><a href="/produk/{{ $kue->id }}">{{ $kue->nama }} <p><i
+                                                class="fa fa-star-half-o text-warning" aria-hidden="true"></i>
+                                            {{ $kue->rating == 0 ? '0' : $kue->rating }} / 5</p></a></h6>
                                 <div class="product__item__price">Rp. {{ number_format($kue->harga) }}</div>
                                 <div class="cart_add">
                                     <a href="/shop">See Product</a>
@@ -212,6 +214,4 @@
         </div>
     </section>
     <!-- Testimonial Section End -->
-
-    
 @endsection

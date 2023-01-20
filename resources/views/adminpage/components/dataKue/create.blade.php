@@ -9,7 +9,7 @@
                     <div class="mb-3">
                         <div class="form-group">
                             <label for="exampleSelectGender" class="mb-1">Kategori</label>
-                            <select class="form-control text-white" name="kategori_id">
+                            <select class="form-control text-dark" name="kategori_id">
                                 @foreach ($kategoris as $kategori)
                                     <option value="{{ $kategori->id }}">{{ $kategori->nama }}</option>
                                 @endforeach

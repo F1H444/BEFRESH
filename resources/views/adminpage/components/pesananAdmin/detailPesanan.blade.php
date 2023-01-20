@@ -75,7 +75,7 @@
                             </div>
                         </div>
                     </div>
-                    @if ($checkout->payment_status == '1' && $checkout->status != '5')
+                    @if ($checkout->payment_status == '1' && $checkout->status == '5')
                         <h5 class="mt-4">Status : <span class="badge bg-danger text-light">Dibatalkan</span></h5>
                     @else
                         <h5 class="mt-4">Status : <span class="badge bg-warning text-light">Belum Dibayar</span></h5>

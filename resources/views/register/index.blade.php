@@ -39,7 +39,7 @@
                                     <div class="text-center">
                                         <h1 class="h4 text-gray-900 mb-4">Selamat Datang!</h1>
                                     </div>
-                                    <form action="/register" method="POST" class="user">
+                                    <form action="/register" method="POST" class="user" autocomplete="off">
                                         @csrf
                                         <div class="form-group">
                                             <input type="text"

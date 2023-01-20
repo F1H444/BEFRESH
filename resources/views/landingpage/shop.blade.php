@@ -74,7 +74,9 @@
                                 </div>
                             </div>
                             <div class="product__item__text">
-                                <h6><a href="/produk/{{ $produk->id }}">{{ $produk->nama }}</a></h6>
+                                <h6><a href="/produk/{{ $produk->id }}">{{ $produk->nama }} <p><i
+                                                class="fa fa-star-half-o text-warning" aria-hidden="true"></i>
+                                            {{ $produk->rating == 0 ? '0' : $produk->rating }}/5</p></a></h6>
                                 <div class="product__item__price">Rp {{ number_format($produk->harga) }}</div>
                                 <div class="cart_add">
                                     <form action="/cart/{{ $produk->id }}" method="post">

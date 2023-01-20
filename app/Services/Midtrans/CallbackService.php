@@ -72,7 +72,7 @@ class CallbackService extends Midtrans
         $notification = new Notification();
 
         $orderNumber = $notification->order_id;
-        $order = Checkout::where('id', $orderNumber)->first();
+        $order = Checkout::where('uuid', $orderNumber)->first();
 
         $this->notification = $notification;
         $this->order = $order;

@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pesanan;
 use App\Models\Produk;
+use App\Models\ProdukRating;
 use Illuminate\Http\Request;
 
 class ProdukController extends Controller
@@ -10,8 +12,21 @@ class ProdukController extends Controller
     public function index(Produk $produk)
     {
         $produk = Produk::where('id', $produk->id)->with(['kategori'])->first();
+        $ratingUser = ProdukRating::where('user_id', auth()->user()->id)->where('produk_id', $produk->id)->first();
+        $produkRatings = ProdukRating::where('produk_id', '=', $produk->id)->get();
+        if ($produkRatings->count() == 0) {
+            $produk->rating = 0;
+        } else {
+            $rating = $produkRatings->sum('rating') / $produkRatings->count();
+            $produk->rating = $rating;
+        }
+        $check = Pesanan::where('produk_id', $produk->id)->whereHas('checkout', function ($q) {
+            $q->where('user_id', auth()->user()->id)->where('status', 4);
+        })->first();
         return view('landingpage.detail', [
-            'produk' => $produk
+            'produk' => $produk,
+            'ratingUser' => $ratingUser,
+            'check' => $check
         ]);
     }
 }

@@ -28,7 +28,9 @@
                 </div>
                 <div class="col-lg-6">
                     <div class="product__details__text">
-                        <h4>{{ $produk->nama }}</h4>
+                        <h4>{{ $produk->nama }} <i class="fa fa-star-half-o text-warning" aria-hidden="true"></i>
+                            {{ $produk->rating == 0 ? '0' : $produk->rating }} / 5
+                        </h4>
                         <h5>Rp. {{ number_format($produk->harga) }}</h5>
                         <p>{{ $produk->deskripsi }}</p>
                         <ul>
@@ -47,10 +49,15 @@
                                 </form>
                             </div>
                         </div>
+
+                        @if (isset($check))
+                            <a href="#" class="btn mt-4" style="color: #dda5a5; border: 1px solid #dda5a5"
+                                data-toggle="modal" data-target="#ratingModal">Beri Rating</a>
+                            @include('landingpage.partials.modals.rating')
+                        @endif
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
     <!-- Shop Details Section End -->

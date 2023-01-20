@@ -36,7 +36,7 @@ class CreateSnapTokenService extends Midtrans
         ]);
         $params = [
             'transaction_details' => [
-                'order_id' => $this->checkout->id,
+                'order_id' => $this->checkout->uuid,
                 'gross_amount' => $this->checkout->total,
             ],
             'item_details' => $produks,

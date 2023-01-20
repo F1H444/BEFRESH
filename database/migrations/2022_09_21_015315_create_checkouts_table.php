@@ -15,6 +15,7 @@ return new class extends Migration
     {
         Schema::create('checkouts', function (Blueprint $table) {
             $table->id();
+            $table->uuid();
             $table->foreignId('user_id');
             $table->string('snap_token')->nullable();
             $table->foreignId('alamat_id');
