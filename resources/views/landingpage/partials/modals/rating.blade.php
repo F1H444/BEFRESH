@@ -79,27 +79,27 @@
         }
 
         /* .card {
-                                                    position: relative;
-                                                    display: flex;
-                                                    width: 350px;
-                                                    flex-direction: column;
-                                                    min-width: 0;
-                                                    word-wrap: break-word;
-                                                    background-color: #fff;
-                                                    background-clip: border-box;
-                                                    border: 1px solid #d2d2dc;
-                                                    border-radius: 11px;
-                                                    -webkit-box-shadow: 0px 0px 5px 0px rgb(249, 249, 250);
-                                                    -moz-box-shadow: 0px 0px 5px 0px rgba(212, 182, 212, 1);
-                                                    box-shadow: 0px 0px 5px 0px rgb(161, 163, 164);
-                                                }
-                                                .card .card-body {
-                                                    padding: 1rem 1rem;
-                                                }
-                                                .card-body {
-                                                    flex: 1 1 auto;
-                                                    padding: 1.25rem;
-                                                } */
+                                                                                position: relative;
+                                                                                display: flex;
+                                                                                width: 350px;
+                                                                                flex-direction: column;
+                                                                                min-width: 0;
+                                                                                word-wrap: break-word;
+                                                                                background-color: #fff;
+                                                                                background-clip: border-box;
+                                                                                border: 1px solid #d2d2dc;
+                                                                                border-radius: 11px;
+                                                                                -webkit-box-shadow: 0px 0px 5px 0px rgb(249, 249, 250);
+                                                                                -moz-box-shadow: 0px 0px 5px 0px rgba(212, 182, 212, 1);
+                                                                                box-shadow: 0px 0px 5px 0px rgb(161, 163, 164);
+                                                                            }
+                                                                            .card .card-body {
+                                                                                padding: 1rem 1rem;
+                                                                            }
+                                                                            .card-body {
+                                                                                flex: 1 1 auto;
+                                                                                padding: 1.25rem;
+                                                                            } */
     </style>
 @endsection
 
@@ -120,8 +120,10 @@
                                         @csrf
                                         <span
                                             class="myratings">{{ $ratingUser !== null ? $ratingUser->rating : '0' }}</span>
+
                                         <h4 class="mt-1 text-dark">Nilai Kue</h4>
                                         <input type="hidden" name="produk_id" value="{{ $produk->id }}">
+
 
                                         @if ($ratingUser !== null)
                                             <fieldset class="rating">

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Produk;
 use App\Models\Kategori;
+use App\Models\Komentar;
 use App\Models\ProdukRating;
 use Illuminate\Http\Request;
 
@@ -39,5 +40,17 @@ class DashboardUserController extends Controller
             'kategoris' => $kategoris,
             'title' => $kategori->nama
         ]);
+    }
+
+    public function simpanKomentar(Request $request)
+    {
+        $data = $request->validate([
+            'komentar' => 'max:255'
+        ]);
+
+        $data['user_id'] = auth()->user()->id;
+
+        Komentar::create($data);
+        return back()->with('success', 'Komentar Berhasil Ditambahkan!');
     }
 }

@@ -57,7 +57,7 @@
                                                 </td>
                                                 <td class="product-total">Rp.
                                                     {{ number_format($pesanan->sub_total) }}
-                                                </td>
+                                                </td>  
                                             </tr>
                                         @endforeach
                                     </tbody>

@@ -21,6 +21,7 @@ return new class extends Migration
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->enum('level', ['user', 'admin'])->default('user');
+            $table->string('foto')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

@@ -30,6 +30,8 @@
 
     <!-- Template Main CSS File -->
     <link href="{{ asset('assets_adminR/css/style.css') }}" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.3/css/jquery.dataTables.css">
+
 
     <!-- =======================================================
   * Template Name: NiceAdmin - v2.5.0
@@ -70,6 +72,14 @@
     <script src="{{ asset('assets_adminR/vendor/simple-datatables/simple-datatables.js') }}"></script>
     <script src="{{ asset('assets_adminR/vendor/tinymce/tinymce.min.js') }}"></script>
     <script src="{{ asset('assets_adminR/vendor/php-email-form/validate.js') }}"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.js" integrity="sha256-H+K7U5CnXl1h5ywQfKtSj8PCmoN9aaq30gDh27Xc0jk="
+        crossorigin="anonymous"></script>
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#dataTable').DataTable();
+        });
+    </script>
 
     <!-- Template Main JS File -->
     <script src="{{ asset('assets_adminR/js/main.js') }}"></script>

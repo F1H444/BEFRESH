@@ -19,6 +19,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RatingAdminController;
 use App\Models\Kategori;
+use App\Models\Komentar;
 use App\Models\Produk;
 use App\Models\ProdukRating;
 use Illuminate\Support\Facades\Route;
@@ -51,9 +52,17 @@ Route::get('/', function () {
         return $produk->rating >= 4;
     });
     $kategoris = Kategori::all();
+    $komentars = Komentar::latest()->get();
+    if (isset(auth()->user()->id)) {
+        $komentarUser = Komentar::where('user_id', auth()->user()->id)->with(['user'])->first();
+    } else {
+        $komentarUser = null;
+    }
     return view('landingpage.welcome', [
         'kues' => $bestProduks,
-        'kategoris' => $kategoris
+        'kategoris' => $kategoris,
+        'komentars' => $komentars,
+        'komentarUser' => $komentarUser
     ]);
 })->name('home');
 
@@ -136,3 +145,4 @@ Route::get('/seluruh-pesan', [ContactAdminController::class, 'indexAdmin'])->mid
 Route::get('/pesanUser/{contact:id}', [ContactAdminController::class, 'detailPesan']);
 Route::post('/rating', [ProdukRatingController::class, 'index'])->middleware('auth');
 Route::get('/rating-produk', [RatingAdminController::class, 'index'])->middleware('admin');
+Route::post('/komentar', [DashboardUserController::class, 'simpanKomentar'])->middleware('auth');

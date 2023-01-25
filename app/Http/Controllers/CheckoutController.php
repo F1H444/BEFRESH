@@ -14,7 +14,22 @@ class CheckoutController extends Controller
 {
     public function index()
     {
+        $is_tersedia = true;
         $keranjangs = Keranjang::where('user_id', auth()->user()->id)->with(['produk', 'user'])->get();
+        foreach ($keranjangs as $keranjang) {
+            if ($keranjang->kuantitas > $keranjang->produk->stock) {
+                $is_tersedia = false;
+            }
+        }
+
+        // return 'tes';
+        if (!$is_tersedia) {
+            return back()->with('error', 'Kuantitas melebihi stok!');
+        }
+
+        if ($keranjangs->isEmpty()) {
+            return back()->with('error', 'Keranjang kosong');
+        }
         $total = 0;
         foreach ($keranjangs as $keranjang) {
             $total += $keranjang->subtotal;
@@ -85,9 +100,11 @@ class CheckoutController extends Controller
                 'sub_total' => $keranjang->subtotal
             ]);
 
-            $produk = Produk::find($keranjang->produk_id);
+            $produk = Produk::where('id', $keranjang->produk_id)->first();
+
+
             $produk->update([
-                'stok' => $produk->stok - $keranjang->kuantitas
+                'stock' => $produk->stock - $keranjang->kuantitas
             ]);
 
             Keranjang::destroy($keranjang->id);

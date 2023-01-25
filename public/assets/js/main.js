@@ -112,7 +112,7 @@
         Testimonial Slider
     -------------------------------*/
     $(".testimonial__slider").owlCarousel({
-        loop: true,
+        loop: false,
         margin: 0,
         items: 2,
         dots: true,

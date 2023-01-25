@@ -24,7 +24,14 @@ class ProfileController extends Controller
                 'email',
                 Rule::unique('users')->ignore(auth()->user()->id, 'id')
             ],
+            'foto' => 'nullable|image|max:2048'
         ]);
+
+        if ($validatedData['foto'] == null) {
+            $validatedData['foto'] = auth()->user()->foto;
+        } else {
+            $validatedData['foto'] = $request->foto->store('fotoProfil', 'public');
+        }
         // return 'tes';
 
         User::where('id', auth()->user()->id)->update($validatedData);
