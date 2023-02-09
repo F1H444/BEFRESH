@@ -44,21 +44,18 @@
                                     <input type="hidden" name="type" value="single">
                                     <input type="number" name="kuantitas" id="kuantitas" value="0" min="0"
                                         max="{{ $produk->stock }}"><br>
-                                    <button type="submit" class="btn addBtn text-light mt-2"><i class="fa fa-shopping-cart"
-                                            aria-hidden="true"></i> Masukkan Keranjang</button>
+                                    <button type="submit" class="btn addBtn text-light mb-3 mt-2"><i
+                                            class="fa fa-shopping-cart" aria-hidden="true"></i> Masukkan Keranjang</button>
                                 </form>
                             </div>
                         </div>
-
-                        @if (isset($check))
-                            <a href="#" class="btn mt-4" style="color: #dda5a5; border: 1px solid #dda5a5"
-                                data-toggle="modal" data-target="#ratingModal">Beri Rating</a>
-                            @include('landingpage.partials.modals.rating')
-                        @endif
                     </div>
                 </div>
             </div>
-        </div>
     </section>
     <!-- Shop Details Section End -->
+@endsection
+@section('script')
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
 @endsection

@@ -12,25 +12,34 @@
                         <div class="col-lg-12">
                             <div class="checkout__input">
                                 <p>Nama Penerima<span>*</span></p>
-                                <input type="text" id="nama_penerima" name="nama_penerima">
+                                <input required type="text" id="nama_penerima" name="nama_penerima">
                             </div>
                         </div>
                     </div>
                     <div class="checkout__input">
                         <p>Alamat <span>*</span></p>
-                        <input type="text" class="checkout__input__add" id="alamat" name="alamat">
+                        <input required type="text" class="checkout__input__add" id="alamat" name="alamat">
+                    </div>
+                    <div class="checkout__input mb-4">
+                        <p>Kecamatan <span>*</span></p>
+                        <select name="kecamatan_id" class="form-control" required id="kecamatan_id">
+                            <option value="">Pilih Kecamatan</option>
+                            @foreach ($kecamatans as $kecamatan)
+                                <option value="{{ $kecamatan->id }}">{{ $kecamatan->nama_kecamatan }}</option>
+                            @endforeach
+                        </select>
                     </div>
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="checkout__input">
                                 <p>Kode Pos<span>*</span></p>
-                                <input type="text" id="kode_pos" name="kode_pos">
+                                <input required type="text" id="kode_pos" name="kode_pos">
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="checkout__input">
                                 <p>No. Handphone<span>*</span></p>
-                                <input type="text" id="no_hp" name="no_hp">
+                                <input required type="text" id="no_hp" name="no_hp">
                             </div>
                         </div>
                     </div>

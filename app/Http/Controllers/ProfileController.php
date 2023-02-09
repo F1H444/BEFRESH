@@ -27,7 +27,7 @@ class ProfileController extends Controller
             'foto' => 'nullable|image|max:2048'
         ]);
 
-        if ($validatedData['foto'] == null) {
+        if (!isset($validatedData['foto'])) {
             $validatedData['foto'] = auth()->user()->foto;
         } else {
             $validatedData['foto'] = $request->foto->store('fotoProfil', 'public');

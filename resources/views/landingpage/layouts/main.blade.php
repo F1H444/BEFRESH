@@ -50,19 +50,35 @@
                 <a href="#"><img src="img/icon/heart.png" alt=""></a>
             </div>
             <div class="offcanvas__cart__item">
-                <a href="#"><img src="{{ asset('assets/img/icon/cart.png') }}" alt=""> <span>0</span></a>
-                <div class="cart__price">Cart: <span>$0.00</span></div>
+                <a href="/cart"><img src="{{ asset('assets/img/icon/cart.png') }}" alt=""></a>
+                <a href="/pesanan" class="text-dark">
+                    <i class="fa fa-list-alt ms-3" style="font-size: 30px; transform:translateY(8px)"
+                        aria-hidden="true"></i>
+                </a>
             </div>
         </div>
         <div class="offcanvas__logo">
-            <a href="./index.html"><img src="{{ asset('assets/img/logobakery1.png') }}" width="120px" height="72px"
+            <a href="/"><img src="{{ asset('assets/img/logobakery1.png') }}" width="120px" height="72px"
                     alt=""></a>
         </div>
         <div id="mobile-menu-wrap"></div>
         <div class="offcanvas__option">
             <ul>
-
-                <li><a href="#">Sign in</a> <span class="arrow_carrot-down"></span></li>
+                @guest
+                    <li><a href="/login" class="btn text-light fw-bold" style="background-color: #dda5a5;">Sign in</a></li>
+                @endguest
+                @auth
+                    <li>
+                        <form action="/logout" method="post">
+                            @csrf
+                            <button type="submit" class="dropdown-item" data-toggle="modal">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i>
+                                Logout
+                            </button>
+                        </form>
+                    </li>
+                    <li><a href="/profile-user" class="btn text-dark">Profile</a></li>
+                @endauth
             </ul>
         </div>
     </div>

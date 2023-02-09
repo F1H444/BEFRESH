@@ -28,6 +28,7 @@ class ProdukController extends Controller
             $check = Pesanan::where('produk_id', $produk->id)->whereHas('checkout', function ($q) {
                 $q->where('user_id', auth()->user()->id)->where('status', 4);
             })->first();
+
         } else {
             $check = null;
         }

@@ -55,7 +55,7 @@
         </li><!-- End pesanan Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="users-profile.html">
+            <a class="nav-link collapsed" href="/komentar-admin">
                 <i class="bi bi-chat"></i>
                 <span>Komentar</span>
             </a>
@@ -68,22 +68,16 @@
             </a>
         </li><!-- End Rating Page Nav -->
 
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="/seluruh-pesan">
-                <i class="bi bi-envelope"></i>
-                <span>Pesan</span>
-            </a>
-        </li><!-- End Kontak Page Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="pages-register.html">
+            <a class="nav-link collapsed" href="/seluruh-user">
                 <i class="fa fa-users" aria-hidden="true"></i>
                 <span>Seluruh User</span>
             </a>
         </li><!-- End User Page Nav -->
 
         <li class="nav-item">
-            <a class="nav-link collapsed" href="pages-login.html">
+            <a class="nav-link collapsed" href="/setting">
                 <i class="bi bi-gear"></i>
                 <span>Pengaturan</span>
             </a>

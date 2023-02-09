@@ -22,6 +22,7 @@ use App\Models\Kategori;
 use App\Models\Komentar;
 use App\Models\Produk;
 use App\Models\ProdukRating;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -53,6 +54,7 @@ Route::get('/', function () {
     });
     $kategoris = Kategori::all();
     $komentars = Komentar::latest()->get();
+    $carousel = Setting::first();
     if (isset(auth()->user()->id)) {
         $komentarUser = Komentar::where('user_id', auth()->user()->id)->with(['user'])->first();
     } else {
@@ -62,7 +64,8 @@ Route::get('/', function () {
         'kues' => $bestProduks,
         'kategoris' => $kategoris,
         'komentars' => $komentars,
-        'komentarUser' => $komentarUser
+        'komentarUser' => $komentarUser,
+        'carousel' => $carousel
     ]);
 })->name('home');
 
@@ -129,7 +132,7 @@ Route::post('/checkout/charger', [CheckoutController::class, 'charger'])->name('
 Route::get('/pesanan', [PesananController::class, 'index'])->middleware('auth');
 Route::get('/pesanan/{checkout:id}', [PesananController::class, 'detailPesanan'])->middleware('auth');
 Route::post('payments/midtrans-notification', [PaymentCallbackController::class, 'receive']);
-Route::resource('/contact', ContactController::class)->middleware('auth');
+// Route::resource('/contact', ContactController::class)->middleware('auth');
 
 Route::post('/changeStatus/{checkout:id}', [PesananController::class, 'changeStatus'])->middleware('auth');
 
@@ -141,8 +144,12 @@ Route::get('/pesanan-admin/selesai', [PesananController::class, 'selesai'])->mid
 Route::get('/pesanan-admin/dibatalkan', [PesananController::class, 'dibatalkan'])->middleware('admin');
 Route::get('/pesanan/admin/{checkout:id}', [PesananController::class, 'detailPesananAdmin'])->middleware('admin');
 
-Route::get('/seluruh-pesan', [ContactAdminController::class, 'indexAdmin'])->middleware('admin');
-Route::get('/pesanUser/{contact:id}', [ContactAdminController::class, 'detailPesan']);
+// Route::get('/seluruh-pesan', [ContactAdminController::class, 'indexAdmin'])->middleware('admin');
+// Route::get('/pesanUser/{contact:id}', [ContactAdminController::class, 'detailPesan']);
 Route::post('/rating', [ProdukRatingController::class, 'index'])->middleware('auth');
 Route::get('/rating-produk', [RatingAdminController::class, 'index'])->middleware('admin');
 Route::post('/komentar', [DashboardUserController::class, 'simpanKomentar'])->middleware('auth');
+Route::get('/setting', [AdminDashboardController::class, 'setting'])->middleware('admin');
+Route::post('/setting', [AdminDashboardController::class, 'settingProses'])->middleware('admin');
+Route::get('/komentar-admin', [AdminDashboardController::class, 'komentarAdmin'])->middleware('admin');
+Route::get('/seluruh-user', [AdminDashboardController::class, 'seluruhUser'])->middleware('admin');

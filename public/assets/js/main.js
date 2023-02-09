@@ -68,11 +68,9 @@
         dots: false,
         nav: true,
         navText: ["<i class='fa fa-angle-left'><i/>", "<i class='fa fa-angle-right'><i/>"],
-        animateOut: 'fadeOut',
-        animateIn: 'fadeIn',
-        smartSpeed: 1200,
+        smartSpeed: 500,
         autoHeight: false,
-        autoplay: false
+        autoplay: true
     });
 
     /*--------------------------

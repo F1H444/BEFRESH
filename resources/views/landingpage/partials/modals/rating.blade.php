@@ -113,7 +113,7 @@
                     <div class="row">
                         <div class="col-xl-10 mx-auto">
                             <div class="card mb-4">
-                                <div class="card-header text-dark">Nilai Tulisan</div>
+                                <div class="card-header text-dark">Nilai produk</div>
                                 <div class="card-body">
 
                                     <form method="POST" action="/rating" class="text-center">

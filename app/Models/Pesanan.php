@@ -15,6 +15,11 @@ class Pesanan extends Model
         return $this->belongsTo(Produk::class);
     }
 
+    public function rating()
+    {
+        return $this->hasOne(ProdukRating::class);
+    }
+
     public function checkout()
     {
         return $this->belongsTo(Checkout::class);

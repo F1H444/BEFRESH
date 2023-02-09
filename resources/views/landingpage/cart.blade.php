@@ -20,52 +20,54 @@
             <div class="row">
                 <div class="col-lg-8">
                     <div class="shopping__cart__table">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Items</th>
-                                    <th>Quantity</th>
-                                    <th>Total</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($keranjangs as $keranjang)
+                        <div class="table-responsive">
+                            <table class="table table-responsive">
+                                <thead>
                                     <tr>
-                                        <td class="product__cart__item">
-                                            <div class="product__cart__item__pic">
-                                                <img src="{{ asset('storage/' . $keranjang->produk->foto) }}"
-                                                    alt="" width="70" height="70">
-                                            </div>
-                                            <div class="product__cart__item__text">
-                                                <h6>{{ $keranjang->produk->nama }}</h6>
-                                                <h5>Rp. {{ number_format($keranjang->produk->harga) }}</h5>
-                                            </div>
-                                        </td>
-                                        <td class="quantity__item">
-                                            <div class="quantity">
-                                                <form action="/cart/update/{{ $keranjang->produk->id }}" method="post">
-                                                    @csrf
-                                                    @method('patch')
-                                                    <input type="number" name="kuantitas" class="kuantitas col-lg-6"
-                                                        id="kuantitas" data-id="{{ $keranjang->id }}"
-                                                        value="{{ $keranjang->kuantitas }}">
-                                                </form>
-                                            </div>
-                                        </td>
-                                        <td class="cart__price">Rp. {{ number_format($keranjang->subtotal) }}</td>
-                                        <td class="cart__close">
-                                            <form action="/cart/hapus/{{ $keranjang->id }}" method="post">
-                                                @csrf
-                                                @method('delete')
-                                                <button type="submit" class="btn btn-danger"><i class="fa fa-trash"
-                                                        aria-hidden="true"></i></button>
-                                            </form>
-                                        </td>
+                                        <th>Items</th>
+                                        <th>Quantity</th>
+                                        <th>Total</th>
+                                        <th></th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @foreach ($keranjangs as $keranjang)
+                                        <tr>
+                                            <td class="product__cart__item">
+                                                <div class="product__cart__item__pic">
+                                                    <img src="{{ asset('storage/' . $keranjang->produk->foto) }}"
+                                                        alt="" width="70" height="70">
+                                                </div>
+                                                <div class="product__cart__item__text">
+                                                    <h6>{{ $keranjang->produk->nama }}</h6>
+                                                    <h5>Rp. {{ number_format($keranjang->produk->harga) }}</h5>
+                                                </div>
+                                            </td>
+                                            <td class="quantity__item">
+                                                <div class="quantity">
+                                                    <form action="/cart/update/{{ $keranjang->produk->id }}" method="post">
+                                                        @csrf
+                                                        @method('patch')
+                                                        <input type="number" name="kuantitas" class="kuantitas col-lg-6"
+                                                            id="kuantitas" data-id="{{ $keranjang->id }}"
+                                                            value="{{ $keranjang->kuantitas }}">
+                                                    </form>
+                                                </div>
+                                            </td>
+                                            <td class="cart__price">Rp. {{ number_format($keranjang->subtotal) }}</td>
+                                            <td class="cart__close">
+                                                <form action="/cart/hapus/{{ $keranjang->id }}" method="post">
+                                                    @csrf
+                                                    @method('delete')
+                                                    <button type="submit" class="btn btn-danger"><i class="fa fa-trash"
+                                                            aria-hidden="true"></i></button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
                 <div class="col-lg-4">

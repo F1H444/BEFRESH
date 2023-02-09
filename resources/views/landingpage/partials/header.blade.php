@@ -56,8 +56,7 @@
                         <li class="{{ Request::is('/') ? 'active' : '' }}"><a href="/">Home</a></li>
                         <li class="{{ Request::is('about') ? 'active' : '' }}"><a href="/about">About</a></li>
                         <li class="{{ Request::is('shop') ? 'active' : '' }}"><a href="/shop">Shop</a></li>
-                        <li class="{{ Request::is('contact') ? 'active' : '' }}"><a href="/contact">Contact</a></li>
-
+                        
                         {{-- <li><a href="./blog.html">Blog</a></li>
                         <li><a href="./contact.html">Contact</a></li> --}}
                     </ul>

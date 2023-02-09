@@ -59,7 +59,9 @@
                                                 <option value="{{ $daftar_alamat->id }}">
                                                     {{ $daftar_alamat->nama_penerima }} |
                                                     {{ $daftar_alamat->alamat }},
-                                                    {{ $daftar_alamat->kode_pos }}, Surabaya | {{ $daftar_alamat->no_hp }}
+                                                    {{ $daftar_alamat->kode_pos }},
+                                                    {{ $daftar_alamat->kecamatan->nama_kecamatan }}, Surabaya |
+                                                    {{ $daftar_alamat->no_hp }}
                                                 </option>
                                             @endforeach
                                         </select>

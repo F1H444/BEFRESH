@@ -11,12 +11,12 @@
                 <h4 class="card-title">Data Kategori</h4>
                 <div class="table-responsive">
                     <a href="/data-kategori/create" class="btn btn-primary mb-3">Tambah Data</a>
-                    <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
-                      <thead class="text-center">
+                    <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
                             <tr>
-                                <th> No </th>
-                                <th> Nama </th>
-                                <th> Aksi </th>
+                                <th class="text-center"> No </th>
+                                <th class="text-center"> Nama </th>
+                                <th class="text-center"> Aksi </th>
                             </tr>
                         </thead>
                         <tbody class="text-center ">
@@ -27,7 +27,8 @@
                                     <td class="d-flex justify-content-center">
                                         <a href="/data-kategori/{{ $kategori->id }}/edit"
                                             class="btn btn-success btn-sm ">Edit<a>
-                                                <form action="/data-kategori/{{ $kategori->id }}" method="post" class="ms-2">
+                                                <form action="/data-kategori/{{ $kategori->id }}" method="post"
+                                                    class="ms-2">
                                                     @method('delete')
                                                     @csrf
                                                     <button type="submit" class="btn btn-sm btn-danger">Hapus</button>

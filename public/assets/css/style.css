@@ -871,6 +871,7 @@ ol {
 }
 
 .testimonial__item {
+  word-break: break-all;
   background: #ffffff;
   padding: 40px 45px 35px 50px;
   position: relative;

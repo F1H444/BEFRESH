@@ -2,13 +2,63 @@
 @section('container')
     <section class="hero">
         <div class="hero__slider owl-carousel">
-            <div class="hero__item set-bg " data-setbg="assets/img/hero/hero-1.jpg">
-                <div class="container">
-                    <div class="row d-flex justify-content-center">
+            @if (!isset($carousel->gambar_1))
+                <div class="hero__item set-bg img-fluid" style="background-position: center; background-size: cover"
+                    data-setbg="{{ asset('assets/img/hero/hero-1.jpg') }}">
+                    <div class="container">
+                        <div class="row d-flex justify-content-center">
 
+                        </div>
                     </div>
                 </div>
-            </div>
+            @else
+                <div class="hero__item set-bg img-fluid" style="background-position: center; background-size: cover"
+                    data-setbg="{{ asset('storage/' . $carousel->gambar_1) }}">
+                    <div class="container">
+                        <div class="row d-flex justify-content-center">
+
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @if (!isset($carousel->gambar_2))
+                <div class="hero__item set-bg img-fluid" style="background-position: center; background-size: cover"
+                    data-setbg="{{ asset('assets/img/hero/hero-1.jpg') }}">
+                    <div class="container">
+                        <div class="row d-flex justify-content-center">
+
+                        </div>
+                    </div>
+                </div>
+            @else
+                <div class="hero__item set-bg img-fluid" style="background-position: center; background-size: cover"
+                    data-setbg="{{ asset('storage/' . $carousel->gambar_2) }}">
+                    <div class="container">
+                        <div class="row d-flex justify-content-center">
+
+                        </div>
+                    </div>
+                </div>
+            @endif
+            @if (!isset($carousel->gambar_3))
+                <div class="hero__item set-bg img-fluid" style="background-position: center; background-size: cover"
+                    data-setbg="{{ asset('assets/img/hero/hero-1.jpg') }}">
+                    <div class="container">
+                        <div class="row d-flex justify-content-center">
+
+                        </div>
+                    </div>
+                </div>
+            @else
+                <div class="hero__item set-bg img-fluid" style="background-position: center; background-size: cover"
+                    data-setbg="{{ asset('storage/' . $carousel->gambar_3) }}">
+                    <div class="container">
+                        <div class="row d-flex justify-content-center">
+
+                        </div>
+                    </div>
+                </div>
+            @endif
 
         </div>
     </section>
@@ -85,15 +135,15 @@
                                         @if ($komentar->user->foto != null)
                                             <img width="100" src="{{ asset('storage/' . $komentar->user->foto) }}">
                                         @else
-                                            <img src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"
-                                                width="100">
+                                            <img src="{{ asset('assets/img/profilebakery.png') }}"
+                                                width="50">
                                         @endif
                                     </div>
                                     <div class="testimonial__author__text">
                                         <h5>{{ $komentar->user->name }}</h5>
                                     </div>
                                 </div>
-                                <p>{{ $komentar->komentar }}</p>
+                                {{ $komentar->komentar }}
                             </div>
                         </div>
                     @endforeach

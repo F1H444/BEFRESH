@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+
+use App\Models\Kecamatan;
 use Illuminate\Database\Seeder;
 use App\Models\User;
 
@@ -24,6 +26,9 @@ class DatabaseSeeder extends Seeder
         );
         $this->call(
             ProdukSeeder::class
+        );
+        $this->call(
+            KecamatanSeeder::class,
         );
         // User::create([
         //     'name' => 'Administrator',

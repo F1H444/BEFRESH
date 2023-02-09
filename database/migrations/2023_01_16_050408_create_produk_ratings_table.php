@@ -15,10 +15,10 @@ return new class extends Migration
     {
         Schema::create('produk_ratings', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id');
-            $table->foreignId('produk_id');
-            $table->unique(['user_id', 'produk_id']);
-            $table->double('rating');
+            $table->foreignId('user_id')->nullable();
+            $table->foreignId('produk_id')->nullable();
+            $table->foreignId('pesanan_id')->nullable();
+            $table->double('rating')->nullable();
             $table->timestamps();
         });
     }

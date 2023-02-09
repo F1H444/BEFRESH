@@ -12,13 +12,13 @@
         </div>
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+                <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
                     <thead class="text-center">
                         <tr>
-                            <th>#</th>
-                            <th>Nama Produk</th>
-                            <th>User</th>
-                            <th>Rating</th>
+                            <th class="text-center">#</th>
+                            <th class="text-center">Nama Produk</th>
+                            <th class="text-center">User</th>
+                            <th class="text-center">Rating</th>
                         </tr>
                     </thead>
                     <tbody class="text-center">

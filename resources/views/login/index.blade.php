@@ -11,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
-    <link rel="shortcut icon" href="{{ asset('assets_login/img/ZachMovieLogo.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('assets/img/logobakery1.png') }}" type="image/x-icon">
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('assets_login/css/sb-admin-2.min.css') }}" rel="stylesheet">
@@ -41,7 +41,7 @@
                         <!-- Nested Row within Card Body -->
                         <div class="row align-items-center">
                             <div class="col-lg-6 d-none d-lg-block">
-                                <img src="{{ asset('assets_login/img/imageLogin.png') }}" alt="Login">
+                                <img src="{{ asset('assets/img/logologin.png') }}" width="500" alt="Login">
                             </div>
                             <div class="col-lg-6">
                                 <div class="p-5">
@@ -66,7 +66,7 @@
                                             <input type="password" class="form-control form-control-user" id="password"
                                                 placeholder="Password" name="password" required>
                                         </div>
-                                        <button type="submit" class="btn btn-primary btn-user btn-block">Login</button>
+                                        <button type="submit" class="btn btn-primary btn-user btn-block" style="background-color: #dda5a5; border: 1px solid #dda5a5 ">Login</button>
                                     </form>
                                     <hr>
                                     <div class="text-center small">

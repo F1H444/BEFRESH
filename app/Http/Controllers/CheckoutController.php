@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Alamat;
 use App\Models\Checkout;
+use App\Models\Kecamatan;
 use App\Models\Keranjang;
 use App\Models\Pesanan;
 use App\Models\Produk;
+use App\Models\ProdukRating;
 use Illuminate\Http\Request;
 use App\Services\Midtrans\CreateSnapTokenService;
 
@@ -34,11 +36,13 @@ class CheckoutController extends Controller
         foreach ($keranjangs as $keranjang) {
             $total += $keranjang->subtotal;
         }
+        $kecamatans = Kecamatan::all();
         $daftar_alamats = Alamat::where('user_id', auth()->user()->id)->get();
         return view('landingpage.checkout', [
             'keranjangs' => $keranjangs,
             'total' => $total,
             'daftar_alamats' => $daftar_alamats,
+            'kecamatans' => $kecamatans,
         ]);
     }
 
@@ -93,7 +97,7 @@ class CheckoutController extends Controller
         $checkout = Checkout::create($input);
 
         foreach ($keranjangs as $keranjang) {
-            Pesanan::create([
+            $pesanan = Pesanan::create([
                 'produk_id' => $keranjang->produk_id,
                 'checkout_id' => $checkout->id,
                 'kuantitas' => $keranjang->kuantitas,

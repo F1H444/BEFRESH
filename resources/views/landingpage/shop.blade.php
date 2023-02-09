@@ -68,7 +68,8 @@
                 @foreach ($produks as $produk)
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product__item">
-                            <div class="product__item__pic set-bg" data-setbg="{{ asset('storage/' . $produk->foto) }}">
+                            <div class="product__item__pic set-bg" data-setbg="{{ asset('storage/' . $produk->foto) }}"
+                                style="background-size: contain">
                                 <div class="product__label">
                                     <span>{{ $produk->kategori->nama }}</span>
                                 </div>

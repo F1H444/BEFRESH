@@ -41,6 +41,7 @@ class DaftarAlamatController extends Controller
             'no_hp' => 'required|numeric',
             'alamat' => 'required|max:255',
             'kode_pos' => 'required|numeric',
+            'kecamatan_id' => 'required'
         ]);
 
         $validator['user_id'] = auth()->user()->id;

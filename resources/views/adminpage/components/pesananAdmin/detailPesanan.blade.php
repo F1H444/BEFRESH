@@ -34,7 +34,7 @@
                     <div class="card">
                         <div class="card-body">
                             <div class="card-details">
-                                <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+                                <table class="table table-striped" width="100%" cellspacing="0">
                                     <thead class="text-center">
                                         <tr class="table-head-row">
                                             <th class="product-name">Nama Barang</th>
@@ -57,7 +57,7 @@
                                                 </td>
                                                 <td class="product-total">Rp.
                                                     {{ number_format($pesanan->sub_total) }}
-                                                </td>  
+                                                </td>
                                             </tr>
                                         @endforeach
                                     </tbody>

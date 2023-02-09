@@ -11,15 +11,15 @@
         </div>
         <div class="card-body">
             <div class="table-responsive">
-                <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+                <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
                     <thead class="text-center">
                         <tr>
-                            <th>#</th>
-                            <th>Nama Penerima</th>
-                            <th>Alamat</th>
-                            <th>Total Harga</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
+                            <th class="text-center">#</th>
+                            <th class="text-center">Nama Penerima</th>
+                            <th class="text-center">Alamat</th>
+                            <th class="text-center">Total Harga</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="text-center ">

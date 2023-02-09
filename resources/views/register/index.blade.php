@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,7 +11,7 @@
     <link
         href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
         rel="stylesheet">
-    <link rel="shortcut icon" href="{{ asset('assets_login/img/ZachMovieLogo.png') }}" type="image/x-icon">
+    <link rel="shortcut icon" href="{{ asset('assets/img/logobakery1.png') }}" type="image/x-icon">
 
     <!-- Custom styles for this template-->
     <link href="{{ asset('assets_login/css/sb-admin-2.min.css') }}" rel="stylesheet">
@@ -32,7 +31,7 @@
                         <!-- Nested Row within Card Body -->
                         <div class="row align-items-center">
                             <div class="col-lg-6 d-none d-lg-block">
-                                <img src="{{ asset('assets_login/img/imageRegister.png') }}" alt="Login">
+                                <img src="{{ asset('assets/img/logoregister.png') }}" width="500" alt="Login">
                             </div>
                             <div class="col-lg-6">
                                 <div class="p-5">

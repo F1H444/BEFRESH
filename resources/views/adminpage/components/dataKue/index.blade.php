@@ -11,15 +11,15 @@
                 <h4 class="card-title">Data Kue</h4>
                 <div class="table-responsive ">
                     <a href="/data-kue/create" class="btn btn-primary mb-3">Tambah Data</a>
-                    <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+                    <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
                       <thead class="text-center">
                             <tr>
-                                <th> No </th>
-                                <th> Nama </th>
-                                <th> Kategori </th>
-                                <th> Harga </th>
-                                <th> Stok </th>
-                                <th> Aksi </th>
+                                <th class="text-center"> No </th>
+                                <th class="text-center"> Nama </th>
+                                <th class="text-center"> Kategori </th>
+                                <th class="text-center"> Harga </th>
+                                <th class="text-center"> Stok </th>
+                                <th class="text-center"> Aksi </th>
                             </tr>
                         </thead>
                         <tbody class="text-center ">
