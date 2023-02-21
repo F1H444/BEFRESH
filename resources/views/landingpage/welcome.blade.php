@@ -1,4 +1,4 @@
-@extends('landingpage.layouts.main')
+    @extends('landingpage.layouts.main')
 @section('container')
     <section class="hero">
         <div class="hero__slider owl-carousel">
@@ -91,8 +91,9 @@
                 @foreach ($kues as $kue)
                     <div class="col-lg-3 col-md-6 col-sm-6">
                         <div class="product__item">
-                            <div class="product__item__pic set-bg" data-setbg="{{ asset('storage/' . $kue->foto) }}">
+                            <div class="product__item__pic set-bg" data-setbg="{{ asset('storage/' . $kue->foto) }}" style="background-size: contain">
                                 <div class="product__label">
+                                    
                                     <span>{{ $kue->kategori->nama }}</span>
                                 </div>
                             </div>

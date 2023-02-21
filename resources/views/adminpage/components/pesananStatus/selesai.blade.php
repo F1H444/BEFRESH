@@ -9,14 +9,22 @@
         <div class="card-header py-3">
             <h6 class="m-0 font-weight-bold text-primary">Pesanan Selesai</h6>
         </div>
+
         <div class="card-body">
+            <form action="/cetak-pdf" method="get" class="my-4">
+                <h3>Cetak Laporan Penjualan</h3>
+                <input class="selector" name="start" required>
+                <input class="selector" name="akhir" required>
+                <button type="submit" class="btn btn-danger"><i class="fa fa-file-pdf-o" aria-hidden="true"></i></button>
+            </form>
             <div class="table-responsive">
-                <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
+                <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%"
+                    cellspacing="0">
                     <thead class="text-center">
                         <tr>
                             <th class="text-center">#</th>
                             <th class="text-center">Nama Penerima</th>
-                            <th class="text-center">Alamat</th>
+                            <cth class="text-center">Alamat</th>
                             <th class="text-center">Total Harga</th>
                             <th class="text-center">Status</th>
                             <th class="text-center">Aksi</th>
@@ -44,4 +52,14 @@
             </div>
         </div>
     </div>
+@endsection
+@section('script')
+    <script>
+        $(document).ready(function() {
+            $(".selector").flatpickr({
+                enableTime: false,
+                dateFormat: "Y-m-d",
+            });
+        });
+    </script>
 @endsection

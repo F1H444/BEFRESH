@@ -2,8 +2,6 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\ContactAdminController;
-use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DaftarAlamatController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DataKategoriController;
@@ -12,6 +10,7 @@ use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\OngkirController;
 use App\Http\Controllers\PaymentCallbackController;
+use App\Http\Controllers\PenjualanController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProdukController;
 use App\Http\Controllers\ProdukRatingController;
@@ -153,3 +152,4 @@ Route::get('/setting', [AdminDashboardController::class, 'setting'])->middleware
 Route::post('/setting', [AdminDashboardController::class, 'settingProses'])->middleware('admin');
 Route::get('/komentar-admin', [AdminDashboardController::class, 'komentarAdmin'])->middleware('admin');
 Route::get('/seluruh-user', [AdminDashboardController::class, 'seluruhUser'])->middleware('admin');
+Route::get('/cetak-pdf', [PenjualanController::class, 'cetakPdf'])->middleware('admin');
