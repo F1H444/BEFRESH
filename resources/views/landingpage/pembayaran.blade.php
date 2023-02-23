@@ -6,11 +6,10 @@
             <div class="card-body">
                 <div class="row">
                     <div class="col-lg-6">
-                        <div class="card">
-                            <div class="card-title">
-                                <h3 class="text-center">Alamat Pengiriman</h3>
-                            </div>
+                        <div class="card"
+                            style="background-color: rgb(250, 248, 248); border: none;border-radius: 1.5rem !important">
                             <div class="card-body">
+                                <h4 class="my-3 text-dark" style="font-weight: 600">Alamat Pengiriman</h4>
                                 <h5>Nama Penerima : <p>{{ $daftar_alamats->nama_penerima }}</p>
                                 </h5>
                                 <h5>No. Handphone : <p>{{ $daftar_alamats->no_hp }}</p>
@@ -23,11 +22,12 @@
                         </div>
                     </div>
                     <div class="col-lg-6">
-                        <div class="card">
+                        <div class="card"
+                            style="background-color: rgb(250, 248, 248); border: none;border-radius: 1.5rem !important">
                             <div class="card-body">
                                 <div class="card-details">
-                                    <table class="cart-table">
-                                        <thead class="cart-table-head">
+                                    <table class="table borderless text-center">
+                                        <thead>
                                             <tr class="table-head-row">
                                                 <th class="product-name">Nama Barang</th>
                                                 <th class="product-price">Harga</th>
@@ -53,7 +53,7 @@
                                                 </tr>
                                             @endforeach
                                         </tbody>
-                                        <tfoot>
+                                        <tfoot style="border-top: 1px solid rgb(206, 206, 206)">
                                             <tr>
                                                 <td colspan="3" class="text-center">Ongkos Kirim</td>
                                                 <td>Rp. 7,000</td>

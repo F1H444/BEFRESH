@@ -17,6 +17,16 @@
     <!-- Shopping Cart Section Begin -->
     <section class="shopping-cart spad">
         <div class="container">
+            @if (session('success'))
+                <div class="alert alert-success mb-3 col-lg-12" role="alert">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger mb-3 col-lg-12" role="alert">
+                    {{ session('error') }}
+                </div>
+            @endif
             <div class="row">
                 <div class="col-lg-8">
                     <div class="shopping__cart__table">

@@ -103,40 +103,40 @@
                                     <h5>Alamat : <p>{{ $checkout->alamat->alamat }},
                                             {{ $checkout->alamat->kode_pos }},
                                             Surabaya
-                                
+
                                         </p>
                                     </h5>
                                     <h5>Catatan : <p>{{ $checkout->catatan }}</p>
                                     </h5>
                                     <h5>Tanggal Pesan : <p>
-                                        {{ \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $checkout->created_at)->format('Y-m-d') }}
-                                    </p>
-                                </h5>
-                                    @if ($checkout->payment_status == '1')
-                                    <button class="btn btn-lg btn-warning text-light mt-4" id="bayar">Bayar</button>
-                                @endif
-                                @if ($checkout->payment_status == '1' && $checkout->status == '5')
-                                    <h5 class="mt-4">Status : <span class="badge bg-danger text-light">Dibatalkan</span>
+                                            {{ \Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $checkout->created_at)->format('Y-m-d') }}
+                                        </p>
                                     </h5>
-                                @elseif($checkout->payment_status == '1' && $checkout->status != '5')
-                                    <h5 class="mt-4">Status : <span class="badge bg-warning text-light">Belum
-                                            Dibayar</span></h5>
-                                @endif
-                                @if ($checkout->status == '1')
-                                    <h5 class="mt-4">Status : <span class="badge bg-dark text-light">Menunggu
-                                            Konfirmasi</span></h5>
-                                @endif
-                                @if ($checkout->status == '2')
-                                    <h5 class="mt-4">Status : <span class="badge bg-secondary text-light">Sedang
-                                            Diproses</span></h5>
-                                @endif
-                                @if ($checkout->status == '3')
-                                    <h5 class="mt-4">Status : <span class="badge bg-info text-light">Dikirim</span></h5>
-                                @endif
-                                @if ($checkout->status == '4')
-                                    <h5 class="mt-4">Status : <span class="badge bg-success text-light">Selesai</span>
-                                    </h5>
-                                @endif
+
+                                    @if ($checkout->payment_status == '1' && $checkout->status == '5')
+                                        <h5 class="mt-4">Status : <span
+                                                class="badge bg-danger text-light">Dibatalkan</span>
+                                        </h5>
+                                    @elseif($checkout->payment_status == '1' && $checkout->status != '5')
+                                        <h5 class="mt-4">Status : <span class="badge bg-warning text-light">Belum
+                                                Dibayar</span></h5>
+                                    @endif
+                                    @if ($checkout->status == '1')
+                                        <h5 class="mt-4">Status : <span class="badge bg-dark text-light">Menunggu
+                                                Konfirmasi</span></h5>
+                                    @endif
+                                    @if ($checkout->status == '2')
+                                        <h5 class="mt-4">Status : <span class="badge bg-secondary text-light">Sedang
+                                                Diproses</span></h5>
+                                    @endif
+                                    @if ($checkout->status == '3')
+                                        <h5 class="mt-4">Status : <span class="badge bg-info text-light">Dikirim</span>
+                                        </h5>
+                                    @endif
+                                    @if ($checkout->status == '4')
+                                        <h5 class="mt-4">Status : <span class="badge bg-success text-light">Selesai</span>
+                                        </h5>
+                                    @endif
                                 </div>
                             </div>
                         </div>

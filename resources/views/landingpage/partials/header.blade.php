@@ -7,7 +7,8 @@
                         <div class="header__top__left">
                             <ul>
                                 @guest
-                                    <li><a href="/login" class="btn text-light fw-bold" style="background-color: #dda5a5;">Sign in</a></li>
+                                    <li><a href="/login" class="btn text-light fw-bold"
+                                            style="background-color: #dda5a5;">Sign in</a></li>
                                 @endguest
                                 @auth
                                     <li>
@@ -28,11 +29,6 @@
                                     height="72px" alt=""></a>
                         </div>
                         <div class="header__top__right">
-                            <div class="header__top__right__links">
-                                <a href="#" class="search-switch"><img
-                                        src="{{ asset('assets/img/icon/search.png') }}" alt=""></a>
-
-                            </div>
                             <div class="header__top__right__cart">
                                 <a href="/cart"><img src="{{ asset('assets/img/icon/cart.png') }}" alt="">
                                 </a>
@@ -56,7 +52,7 @@
                         <li class="{{ Request::is('/') ? 'active' : '' }}"><a href="/">Home</a></li>
                         <li class="{{ Request::is('about') ? 'active' : '' }}"><a href="/about">About</a></li>
                         <li class="{{ Request::is('shop') ? 'active' : '' }}"><a href="/shop">Shop</a></li>
-                        
+
                         {{-- <li><a href="./blog.html">Blog</a></li>
                         <li><a href="./contact.html">Contact</a></li> --}}
                     </ul>

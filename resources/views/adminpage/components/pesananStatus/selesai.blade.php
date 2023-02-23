@@ -13,8 +13,7 @@
         <div class="card-body">
             <form action="/cetak-pdf" method="get" class="my-4">
                 <h3>Cetak Laporan Penjualan</h3>
-                <input class="selector" name="start" required>
-                <input class="selector" name="akhir" required>
+                <input class="selector" name="timestamp" class="form-control" required>
                 <button type="submit" class="btn btn-danger"><i class="fa fa-file-pdf-o" aria-hidden="true"></i></button>
             </form>
             <div class="table-responsive">
@@ -25,9 +24,9 @@
                             <th class="text-center">#</th>
                             <th class="text-center">Nama Penerima</th>
                             <cth class="text-center">Alamat</th>
-                            <th class="text-center">Total Harga</th>
-                            <th class="text-center">Status</th>
-                            <th class="text-center">Aksi</th>
+                                <th class="text-center">Total Harga</th>
+                                <th class="text-center">Status</th>
+                                <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="text-center">
@@ -58,6 +57,7 @@
         $(document).ready(function() {
             $(".selector").flatpickr({
                 enableTime: false,
+                mode: "range",
                 dateFormat: "Y-m-d",
             });
         });

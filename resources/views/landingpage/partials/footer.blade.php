@@ -5,7 +5,7 @@
                 <div class="footer__widget">
                     <h6>WORK HOURS</h6>
                     <ul>
-                        <li>Senin - Jumat: 08:00 – 21.00 pm</li>
+                        <li>Senin - Jumat: 08:00 – 21.00</li>
                         <li>Sabtu - Minggu: 09:00 – 19.00</li>
 
                     </ul>
