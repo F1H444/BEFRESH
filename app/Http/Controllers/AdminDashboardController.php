@@ -145,4 +145,8 @@ class AdminDashboardController extends Controller
             return back()->with('success', 'Carousel Berhasil Diubah!');
         }
     }
+
+    public function ubahProfile() {
+        return view('adminpage.components.profile');
+    }
 }

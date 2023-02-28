@@ -2,7 +2,7 @@
 @section('container')
     <div class="card shadow mb-4">
         @if (session('success'))
-            <div class="alert alert-success mb-3 col-lg-10" role="alert">
+            <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
                 {{ session('success') }}
             </div>
         @endif

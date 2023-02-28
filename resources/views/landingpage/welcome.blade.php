@@ -103,7 +103,7 @@
                                             {{ $kue->rating == 0 ? '0' : $kue->rating }} / 5</p></a></h6>
                                 <div class="product__item__price">Rp. {{ number_format($kue->harga) }}</div>
                                 <div class="cart_add">
-                                    <a href="/shop">See Product</a>
+                                    <a href="/shop">Lihat Produk</a>
                                 </div>
                             </div>
                         </div>
@@ -121,8 +121,8 @@
             <div class="row">
                 <div class="col-lg-12 text-center">
                     <div class="section-title">
-                        <span>Testimonial</span>
-                        <h2>Our client say</h2>
+                        <span>Testimoni</span>
+                        <h2>Kata Pelanggan Kami</h2>
                     </div>
                 </div>
             </div>
@@ -151,7 +151,7 @@
                 </div>
                 <button type="button" class="btn mt-5 fs-4" style="color: #813c3c" data-bs-toggle="modal"
                     data-bs-target="#komentarModal">
-                    <i class="fa fa-comment" aria-hidden="true"></i> Komentar
+                    <i class="fa fa-comment" aria-hidden="true"></i> Tulis Komentar
                 </button>
             </div>
         </div>

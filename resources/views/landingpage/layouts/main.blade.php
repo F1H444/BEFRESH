@@ -98,9 +98,7 @@
     @include('landingpage.partials.footer')
     <!-- Footer Section End -->
 
-    <!-- Search Begin -->
-    @include('landingpage.partials.search')
-    <!-- Search End -->
+    
 
     <!-- jquery -->
     <script src="https://code.jquery.com/jquery-1.12.4.js" integrity="sha256-Qw82+bXyGq6MydymqBxNPYTaUXXq7c8v3CwiYwLLNXU="

@@ -6,13 +6,7 @@
             <div class="row">
                 <div class="col-lg-6 col-md-6 col-sm-6">
                     <div class="breadcrumb__text">
-                        <h2>Shop | {{ $title }}</h2>
-                    </div>
-                </div>
-                <div class="col-lg-6 col-md-6 col-sm-6">
-                    <div class="breadcrumb__links">
-                        <a href="/">Home</a>
-                        <span>Shop</span>
+                        <h2>Belanja | {{ $title }}</h2>
                     </div>
                 </div>
             </div>
@@ -23,12 +17,12 @@
     <section class="shop spad">
         <div class="container">
             @if (session('success'))
-                <div class="alert alert-success mb-3 col-lg-10" role="alert">
+                <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
                     {{ session('success') }}
                 </div>
             @endif
             @if (session('error'))
-                <div class="alert alert-danger mb-3 col-lg-10" role="alert">
+                <div class="alert alert-danger mb-3 col-lg-12 text-center" role="alert">
                     {{ session('error') }}
                 </div>
             @endif

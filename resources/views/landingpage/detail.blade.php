@@ -9,12 +9,12 @@
     <section class="product-details spad my-5">
         <div class="container">
             @if (session('success'))
-                <div class="alert alert-success mb-3 col-lg-10" role="alert">
+                <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
                     {{ session('success') }}
                 </div>
             @endif
             @if (session('error'))
-                <div class="alert alert-danger mb-3 col-lg-10" role="alert">
+                <div class="alert alert-danger mb-3 col-lg-12 text-center" role="alert">
                     {{ session('error') }}
                 </div>
             @endif
@@ -35,7 +35,7 @@
                         <p>{{ $produk->deskripsi }}</p>
                         <ul>
                             <li>Stok: <span>{{ $produk->stock }}</span></li>
-                            <li>Category: <span>{{ $produk->kategori->nama }}</span></li>
+                            <li>Kategori: <span>{{ $produk->kategori->nama }}</span></li>
                         </ul>
                         <div class="product__details__option">
                             <div class="quantity">

@@ -29,6 +29,8 @@ class KeranjangController extends Controller
         ]);
 
         $produk = Produk::findOrFail($produk->id);
+
+
         $keranjang = Keranjang::where('produk_id', $produk->id)->where('user_id', auth()->user()->id)->first();
         if ($request->type == "single") {
             if ($request->kuantitas == null || $request->kuantitas == 0) {

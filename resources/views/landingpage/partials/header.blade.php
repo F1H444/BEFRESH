@@ -8,7 +8,7 @@
                             <ul>
                                 @guest
                                     <li><a href="/login" class="btn text-light fw-bold"
-                                            style="background-color: #dda5a5;">Sign in</a></li>
+                                            style="background-color: #dda5a5;">Login</a></li>
                                 @endguest
                                 @auth
                                     <li>
@@ -20,7 +20,7 @@
                                             </button>
                                         </form>
                                     </li>
-                                    <li><a href="/profile-user" class="btn text-dark">Profile</a></li>
+                                    <li><a href="/profile-user" class="btn text-dark">Profil</a></li>
                                 @endauth
                             </ul>
                         </div>
@@ -49,9 +49,9 @@
             <div class="col-lg-12">
                 <nav class="header__menu mobile-menu">
                     <ul>
-                        <li class="{{ Request::is('/') ? 'active' : '' }}"><a href="/">Home</a></li>
-                        <li class="{{ Request::is('about') ? 'active' : '' }}"><a href="/about">About</a></li>
-                        <li class="{{ Request::is('shop') ? 'active' : '' }}"><a href="/shop">Shop</a></li>
+                        <li class="{{ Request::is('/') ? 'active' : '' }}"><a href="/">Beranda</a></li>
+                        <li class="{{ Request::is('about') ? 'active' : '' }}"><a href="/about">Tentang Kami</a></li>
+                        <li class="{{ Request::is('shop') ? 'active' : '' }}"><a href="/shop">Belanja</a></li>
 
                         {{-- <li><a href="./blog.html">Blog</a></li>
                         <li><a href="./contact.html">Contact</a></li> --}}

@@ -2,7 +2,7 @@
 @section('container')
     <!-- products -->
     <div class="container my-5">
-        <div class="card">
+        <div class="card p-4" style="border-radius: 1.5rem !important">
             <div class="card-body">
                 <div class="row">
                     <div class="col-lg-6">
@@ -15,8 +15,13 @@
                                 <h5>No. Handphone : <p>{{ $daftar_alamats->no_hp }}</p>
                                 </h5>
                                 <h5>Alamat : <p>{{ $daftar_alamats->alamat }},
-                                        {{ $daftar_alamats->kode_pos }}, Surabaya.
+                                        {{ $daftar_alamats->kecamatan->nama_kecamatan }}, {{ $daftar_alamats->kode_pos }},
+                                        Surabaya.
                                     </p>
+                                </h5>
+                                <h5>Catatan : <p>{{ $catatan }}</p>
+                                </h5>
+                                <h5>Tanggal Dipesan : <p>{{ Carbon\Carbon::now()->format('Y-m-d') }}</p>
                                 </h5>
                             </div>
                         </div>
@@ -29,10 +34,10 @@
                                     <table class="table borderless text-center">
                                         <thead>
                                             <tr class="table-head-row">
-                                                <th class="product-name">Nama Barang</th>
-                                                <th class="product-price">Harga</th>
-                                                <th class="product-quantity">Kuantitas</th>
-                                                <th class="product-total">Subtotal</th>
+                                                <th class="border-top-0 product-name">Nama Barang</th>
+                                                <th class="border-top-0 product-price">Harga</th>
+                                                <th class="border-top-0 product-quantity">Kuantitas</th>
+                                                <th class="border-top-0 product-total">Subtotal</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -59,8 +64,8 @@
                                                 <td>Rp. 7,000</td>
                                             </tr>
                                             <tr>
-                                                <td colspan="3" class="text-center">Total</td>
-                                                <td>Rp. {{ number_format($total + 7000) }}</td>
+                                                <td colspan="3" class="text-center border-bottom-0">Total</td>
+                                                <td class="border-bottom-0">Rp. {{ number_format($total + 7000) }}</td>
                                             </tr>
                                         </tfoot>
                                     </table>
@@ -85,33 +90,39 @@
 @section('script')
     <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('midtrans.client_key') }}">
     </script>
-    <script>
-        $('#bayar').on('click', function(e) {
-            console.log('tes');
-            e.preventDefault();
-            $.ajax({
-                url: "{{ route('checkout.charger') }}",
-                method: "POST",
-                headers: {
-                    'X-CSRF-TOKEN': "{{ csrf_token() }}"
-                },
-                data: {
-                    daftar_alamat_id: "{{ request()->daftar_alamat_id }}",
-                    courier: "{{ request()->courier }}",
-                    layanan: "{{ request()->layanan }}",
-                    catatan: "{{ request()->catatan }}",
-                    ongkir: "{{ request()->ongkir }}",
-                    estimasi: "{{ request()->estimasi }}"
-                },
-                success: function(response) {
-                    snap.pay(response.snap_token, {
-                        onSuccess: function(result) {
-                            console.log(result);
-                            window.location.href = '/pesanan'
-                        }
-                    });
-                }
+    @if ($keranjangs->count() == null)
+        <script>
+            window.location = "/pesanan";
+        </script>
+    @else
+        <script>
+            $('#bayar').on('click', function(e) {
+                console.log('tes');
+                e.preventDefault();
+                $.ajax({
+                    url: "{{ route('checkout.charger') }}",
+                    method: "POST",
+                    headers: {
+                        'X-CSRF-TOKEN': "{{ csrf_token() }}"
+                    },
+                    data: {
+                        daftar_alamat_id: "{{ request()->daftar_alamat_id }}",
+                        courier: "{{ request()->courier }}",
+                        layanan: "{{ request()->layanan }}",
+                        catatan: "{{ request()->catatan }}",
+                        ongkir: "{{ request()->ongkir }}",
+                        estimasi: "{{ request()->estimasi }}"
+                    },
+                    success: function(response) {
+                        snap.pay(response.snap_token, {
+                            onSuccess: function(result) {
+                                console.log(result);
+                                window.location.href = '/pesanan'
+                            }
+                        });
+                    }
+                })
             })
-        })
-    </script>
+        </script>
+    @endif
 @endsection

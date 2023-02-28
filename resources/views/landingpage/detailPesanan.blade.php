@@ -18,7 +18,8 @@
         }
 
         .myratings {
-            font-size: 30px;
+            font-size: 20px;
+            margin-right: 10px;
             color: green;
         }
 
@@ -88,6 +89,16 @@
 @section('container')
     <div class="product-section my-5 mt-150 mb-150">
         <div class="container">
+            @if (session('success'))
+                <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
+                    {{ session('success') }}
+                </div>
+            @endif
+            @if (session('error'))
+                <div class="alert alert-danger mb-3 col-lg-12 text-center" role="alert">
+                    {{ session('error') }}
+                </div>
+            @endif
             <div class="card p-4" style="border-radius: 1.5rem !important">
                 <div class="card-body">
                     <div class="row">
@@ -201,7 +212,7 @@
                                                 <td>
                                                     <div class="container-xl">
                                                         <div class="row">
-                                                            <div class="col-xl-10 p-0">
+                                                            <div class="col-xl-12 p-0">
                                                                 <form method="POST" action="/rating" class="text-center">
                                                                     @csrf
                                                                     @if (isset($pesanan->rating->pesanan_id))

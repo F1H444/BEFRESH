@@ -9,12 +9,15 @@
                     @method('put')
                     @csrf
 
-
-
                     <div class="mb-3 text-light">
                         <label for="nama_kategori" class="form-label">Nama</label>
-                        <input type="text" class="form-control" id="nama_kategori" name="nama"
-                            value="{{ old('nama', $kategori->nama) }}">
+                        <input type="text" class="form-control @error('nama') is-invalid @enderror" required
+                            id="nama_kategori" name="nama" value="{{ old('nama', $kategori->nama) }}">
+                        @error('nama_kategori')
+                            <div class="invalid-feedback">
+                                {{ $message }}
+                            </div>
+                        @enderror
                     </div>
 
                     <button type="submit" class="btn btn-primary">Submit</button>

@@ -1,7 +1,7 @@
 @extends('adminpage.layouts.main')
 @section('container')
     @if (session('berhasil'))
-        <div class="alert alert-success mb-3 col-lg-10" role="alert">
+        <div class="alert alert-success mb-3 col-lg-12text-center" role="alert">
             {{ session('berhasil') }}
         </div>
     @endif

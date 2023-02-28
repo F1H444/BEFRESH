@@ -7,7 +7,7 @@
             <div class="row">
                 <div class="col-lg-6 col-md-6 col-sm-6">
                     <div class="breadcrumb__text">
-                        <h2>Cart</h2>
+                        <h2>Keranjang</h2>
                     </div>
                 </div>
             </div>
@@ -18,12 +18,12 @@
     <section class="shopping-cart spad">
         <div class="container">
             @if (session('success'))
-                <div class="alert alert-success mb-3 col-lg-12" role="alert">
+                <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
                     {{ session('success') }}
                 </div>
             @endif
             @if (session('error'))
-                <div class="alert alert-danger mb-3 col-lg-12" role="alert">
+                <div class="alert alert-danger mb-3 col-lg-12 text-center" role="alert">
                     {{ session('error') }}
                 </div>
             @endif
@@ -34,8 +34,8 @@
                             <table class="table table-responsive">
                                 <thead>
                                     <tr>
-                                        <th>Items</th>
-                                        <th>Quantity</th>
+                                        <th>Produk</th>
+                                        <th>Kuantitas</th>
                                         <th>Total</th>
                                         <th></th>
                                     </tr>
@@ -89,7 +89,7 @@
                     </form>
                 </div> --}}
                     <div class="cart__total">
-                        <h6>Cart total</h6>
+                        <h6>Total Keranjang</h6>
                         <ul>
                             <li>Total <span>Rp. {{ number_format($total) }}</span></li>
                         </ul>

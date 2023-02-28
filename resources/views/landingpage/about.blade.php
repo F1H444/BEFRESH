@@ -6,7 +6,7 @@
             <div class="row">
                 <div class="col-lg-6 col-md-6 col-sm-6">
                     <div class="breadcrumb__text">
-                        <h2>About</h2>
+                        <h2>Tentang Kami</h2>
                     </div>
                 </div>
             </div>
@@ -28,14 +28,15 @@
                 <div class="col-lg-6 col-md-6">
                     <div class="about__text">
                         <div class="section-title">
-                            <span>About Manvey Bakery</span>
+                            <span>Tentang Manvey Bakery</span>
                             <h2>Cakes and bakes from the house of Queens!</h2>
                         </div>
-                        <p>Manvey Bakery has established an innovative bakery shop that provides various delicious  bread and cake since june 2022
+                        <p>Manvey Bakery adalah Toko Roti yang menjual roti berkualitas dan 100% Halal, yang berdiri sejak Juni 2022.
                         </p>
-                        <p>The sweetness smell of bread and cake tumbled out around to precise shop visitors. bakery product will be prepared on a daily basis in order to make a delicious taste. High quality of ingredients are retrieved but still affordable  price.</p>
-                        <p>The location of Mnanvey Bakey at Jalan Tandes Lor 3 Nomor 2.</p>
-                        <p>Manvey Bakery has variation taste and kind of bakery product such as bread, cake, pastry, traditional snack and others. Now on, our product are provided online delivery to reach satisfaction of comfort anaywhere and anytime</p>
+                        <p>Produk kami selalu dibuat fresh from oven setiap harinya, pesanan dibuat 24 jam sebelum dikirim agar fresh sampai di tangan pelanggan </p>
+                        <p>Manvey Bakery terus menjaga kualitas kue dan layanan agar pelanggan kami puas.</p>
+                        <p>Manvey Bakery  menyediakan  banyak varian roti, kami juga mengeluarkan produk baru setiap bulannya</p>
+                        <p>Kami menyediakan layanan antar ke seluruh wilayah Surabaya dengan ongkos kirim terjangkau</p>
                     </div>
                 </div>
                 <div class="col-lg-6 col-md-6">

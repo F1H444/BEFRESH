@@ -1,7 +1,7 @@
 @extends('adminpage.layouts.main')
 @section('container')
     @if (session('berhasil'))
-        <div class="alert alert-success mb-3 col-lg-10" role="alert">
+        <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
             {{ session('berhasil') }}
         </div>
     @endif
@@ -23,10 +23,10 @@
                         <tr>
                             <th class="text-center">#</th>
                             <th class="text-center">Nama Penerima</th>
-                            <cth class="text-center">Alamat</th>
-                                <th class="text-center">Total Harga</th>
-                                <th class="text-center">Status</th>
-                                <th class="text-center">Aksi</th>
+                            <th class="text-center">Alamat</th>
+                            <th class="text-center">Total Harga</th>
+                            <th class="text-center">Status</th>
+                            <th class="text-center">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="text-center">

@@ -48,17 +48,20 @@ class CheckoutController extends Controller
 
     public function pembayaran(Request $request)
     {
-        // return $request;
+        // return $request->all();
         $keranjangs = Keranjang::where('user_id', auth()->user()->id)->with(['produk', 'user'])->get();
         $total = 0;
         foreach ($keranjangs as $keranjang) {
             $total += $keranjang->subtotal;
         }
+
+        $catatan = $request->catatan;
         $daftar_alamats = Alamat::with(['user'])->find($request->daftar_alamat_id);
         return view('landingpage.pembayaran', [
             'keranjangs' => $keranjangs,
             'daftar_alamats' => $daftar_alamats,
-            'total' => $total
+            'total' => $total,
+            'catatan' => $catatan,
         ]);
     }
 

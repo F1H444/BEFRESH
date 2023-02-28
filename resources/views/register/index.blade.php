@@ -84,7 +84,7 @@
                                             @enderror
                                         </div>
                                         <button type="submit"
-                                            class="btn btn-primary btn-user btn-block">Register</button>
+                                            class="btn btn-primary btn-user btn-block" style="background-color: #dda5a5; border: 1px solid #dda5a5">Register</button>
                                     </form>
                                     <hr>
                                     <div class="text-center small">

@@ -27,7 +27,7 @@
             <div class="checkout__form">
                 @if (session('berhasil'))
                     <div class="container">
-                        <div class="alert alert-success mb-3 col-lg-12" role="alert">
+                        <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
                             {{ session('berhasil') }}
                         </div>
                     </div>
@@ -39,9 +39,8 @@
                         here</a> to enter your code</h6> --}}
                         <h6 class="checkout__title">Detail Pesanan</h6>
                         <p class="fw-bold">PERHATIAN!!!</p>
-                        <p class="text-muted">Kami Tidak Memproses Pesanan diluar Surabaya, Harap Memeriksa Kembali
-                            Alamat
-                            Yang Anda Masukkan!</p>
+                        <p class="text-muted">Kami tidak memproses pesanan diluar Surabaya, Harap memeriksa kembali
+                            alamat yang anda masukkan!</p>
                         <button type="button" class="btn btn-success mt-4" data-bs-toggle="modal"
                             data-bs-target="#daftarAlamat">
                             <i class="fa fa-plus" aria-hidden="true"></i> Tambah Daftar Alamat
@@ -53,8 +52,8 @@
                                 @if ($daftar_alamats->count() > 0)
                                     <div class="d-flex flex-column col-lg-12 mt-5 mb-3">
                                         <label for="">Daftar Alamat</label>
-                                        <select class="form-select" name="daftar_alamat_id">
-                                            <option>-- Pilih Alamat Tujuan --</option>
+                                        <select class="form-select" name="daftar_alamat_id" required id="daftar_alamat_id">
+                                            <option value="">-- Pilih Alamat Tujuan --</option>
                                             @foreach ($daftar_alamats as $daftar_alamat)
                                                 <option value="{{ $daftar_alamat->id }}">
                                                     {{ $daftar_alamat->nama_penerima }} |
@@ -80,8 +79,8 @@
 
                     <div class="col-lg-4 col-md-6">
                         <div class="checkout__order">
-                            <h6 class="order__title">Your order</h6>
-                            <div class="checkout__order__products">Product <span>Total</span></div>
+                            <h6 class="order__title">Pesananmu</h6>
+                            <div class="checkout__order__products">Produk <span>Total</span></div>
                             <ul class="checkout__total__products">
                                 @foreach ($keranjangs as $keranjang)
                                     <li><samp>{{ $loop->iteration }}. </samp>{{ $keranjang->produk->nama }} <span>Rp.
@@ -89,11 +88,13 @@
                                 @endforeach
                             </ul>
                             <ul class="checkout__total__all">
-                                <li>Shipping <span id="ongkir">Rp. 7,000</span></li>
-                                <li>Total <span id="total">Rp. {{ number_format($total) }}</span></li>
+                                <li>Pengiriman <span id="ongkir">Rp. 7,000</span></li>
+                                <li>Total <span id="total">Rp. {{ number_format($total + 7000) }}</span></li>
                             </ul>
+                            @if ($daftar_alamats->count() > 0)
+                                <button type="submit" class="site-btn">PESAN SEKARANG</button>
+                            @endif
 
-                            <button type="submit" class="site-btn">PLACE ORDER</button>
                         </div>
                     </div>
                 </div>

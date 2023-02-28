@@ -2,7 +2,7 @@
 @section('container')
     <div class="container mt-5">
         @if (session('berhasil'))
-            <div class="alert alert-success mb-3 col-lg-10" role="alert">
+            <div class="alert alert-success mb-3 col-lg-12 text-center" role="alert">
                 {{ session('berhasil') }}
             </div>
         @endif
@@ -10,8 +10,7 @@
             <div class="card-body">
                 <h4 class="card-title">User Terdaftar</h4>
                 <div class="table-responsive">
-                    <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%"
-                        cellspacing="0">
+                    <table class="table dt-responsive" id="dataTable" width="100%" cellspacing="0">
                         <thead>
                             <tr>
                                 <th class="text-center"> No </th>
@@ -31,11 +30,12 @@
                                     <td>
                                         @if ($user->foto != null)
                                             <img class="rounded-circle" width="70"
-                                                src="{{ asset('storage/' . $user->foto) }}" style="background-size: contain">
+                                                src="{{ asset('storage/' . $user->foto) }}"
+                                                style="background-size: contain">
                                         @else
                                             <img class="rounded-circle"
                                                 src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"
-                                                width="70" style="background-size: contain">
+                                                width="70" style="background-size: contain; border: 0;">
                                         @endif
                                     </td>
                                 </tr>
