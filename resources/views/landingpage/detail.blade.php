@@ -42,7 +42,7 @@
                                 <form action="/cart/{{ $produk->id }}" method="post" autocomplete="off">
                                     @csrf
                                     <input type="hidden" name="type" value="single">
-                                    <input type="number" name="kuantitas" id="kuantitas" value="0" min="0"
+                                    <input type="number" min="0" name="kuantitas" id="kuantitas" value="0" min="0"
                                         max="{{ $produk->stock }}"><br>
                                     <button type="submit" class="btn addBtn text-light mb-3 mt-2"><i
                                             class="fa fa-shopping-cart" aria-hidden="true"></i> Masukkan Keranjang</button>

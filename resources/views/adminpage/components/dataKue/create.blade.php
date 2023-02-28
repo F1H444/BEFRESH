@@ -30,7 +30,7 @@
                                     Gram
                                 </span>
                             </div>
-                            <input required type="number" class="form-control" id="berat" name="berat">
+                            <input required type="number" min="0" class="form-control" id="berat" name="berat">
                         </div>
                     </div>
                     <div class="mb-3">
@@ -41,12 +41,12 @@
                                     Rp.
                                 </span>
                             </div>
-                            <input required type="number" class="form-control" id="harga" name="harga">
+                            <input required type="number" min="0" class="form-control" id="harga" name="harga">
                         </div>
                     </div>
                     <div class="mb-3">
                         <label for="stock" class="form-label">Stok</label>
-                        <input required type="number" class="form-control" id="stock" name="stock">
+                        <input required type="number" min="0" class="form-control" id="stock" name="stock">
                     </div>
                     <div class="mb-3">
                         <label for="foto" class="form-label">Foto</label>

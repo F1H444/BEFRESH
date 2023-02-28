@@ -33,13 +33,13 @@
                         <div class="col-lg-6">
                             <div class="checkout__input">
                                 <p>Kode Pos<span>*</span></p>
-                                <input required type="number" id="kode_pos" name="kode_pos">
+                                <input required type="number" min="0" id="kode_pos" name="kode_pos">
                             </div>
                         </div>
                         <div class="col-lg-6">
                             <div class="checkout__input">
                                 <p>No. Handphone<span>*</span></p>
-                                <input required type="number" id="no_hp" name="no_hp">
+                                <input required type="number" min="0" id="no_hp" name="no_hp">
                             </div>
                         </div>
                     </div>

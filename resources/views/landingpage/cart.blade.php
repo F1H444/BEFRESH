@@ -58,7 +58,7 @@
                                                     <form action="/cart/update/{{ $keranjang->produk->id }}" method="post">
                                                         @csrf
                                                         @method('patch')
-                                                        <input type="number" name="kuantitas" class="kuantitas col-lg-6"
+                                                        <input type="number" min="0" name="kuantitas" class="kuantitas col-lg-6"
                                                             id="kuantitas" data-id="{{ $keranjang->id }}"
                                                             value="{{ $keranjang->kuantitas }}">
                                                     </form>
