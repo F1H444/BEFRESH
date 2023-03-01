@@ -54,7 +54,7 @@
                                             <input type="email"
                                                 class="form-control form-control-user @error('email') is-invalid @enderror"
                                                 id="email" aria-describedby="emailHelp"
-                                                placeholder="Masukkan Alamat Email...." name="email" required
+                                                placeholder="Masukkan Alamat Email..." name="email" required
                                                 value="{{ old('email') }}">
                                             @error('email')
                                                 <div class="invalid-feedback">
