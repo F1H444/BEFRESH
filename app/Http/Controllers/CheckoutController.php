@@ -17,16 +17,25 @@ class CheckoutController extends Controller
     public function index()
     {
         $is_tersedia = true;
+        $qtyNol = false;
         $keranjangs = Keranjang::where('user_id', auth()->user()->id)->with(['produk', 'user'])->get();
         foreach ($keranjangs as $keranjang) {
             if ($keranjang->kuantitas > $keranjang->produk->stock) {
                 $is_tersedia = false;
+            }
+
+            if ($keranjang->kuantitas == 0) {
+                $qtyNol = true;
             }
         }
 
         // return 'tes';
         if (!$is_tersedia) {
             return back()->with('error', 'Kuantitas melebihi stok!');
+        }
+
+        if ($qtyNol) {
+            return back()->with('error', 'Kuantitas Tidak Boleh 0');
         }
 
         if ($keranjangs->isEmpty()) {

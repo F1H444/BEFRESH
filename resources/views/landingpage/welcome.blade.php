@@ -134,10 +134,10 @@
                                 <div class="testimonial__author">
                                     <div class="testimonial__author__pic">
                                         @if ($komentar->user->foto != null)
-                                            <img width="100" src="{{ asset('storage/' . $komentar->user->foto) }}">
+                                            <img width="100" style="aspect-ratio: 1/1" src="{{ asset('storage/' . $komentar->user->foto) }}">
                                         @else
                                             <img src="{{ asset('assets/img/profilebakery.png') }}"
-                                                width="50">
+                                                width="50" style="aspect-ratio: 1/1">
                                         @endif
                                     </div>
                                     <div class="testimonial__author__text">

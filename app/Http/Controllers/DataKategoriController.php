@@ -105,7 +105,10 @@ class DataKategoriController extends Controller
      */
     public function destroy($id)
     {
-        Kategori::destroy($id);
+        $kategori = Kategori::where('id', $id)->first();
+        $kategori->delete();
+
+        Produk::where('kategori_id', $kategori->id)->delete();
         return redirect('/data-kategori')->with('berhasil', 'Data Kategori Telah Dihapus!');
     }
 

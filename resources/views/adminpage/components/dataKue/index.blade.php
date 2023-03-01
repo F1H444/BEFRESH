@@ -11,8 +11,9 @@
                 <h4 class="card-title">Data Kue</h4>
                 <div class="table-responsive ">
                     <a href="/data-kue/create" class="btn btn-primary mb-3">Tambah Data</a>
-                    <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
-                      <thead class="text-center">
+                    <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%"
+                        cellspacing="0">
+                        <thead class="text-center">
                             <tr>
                                 <th class="text-center"> No </th>
                                 <th class="text-center"> Nama </th>
