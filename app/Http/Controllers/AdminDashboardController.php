@@ -26,7 +26,7 @@ class AdminDashboardController extends Controller
         $menungguKonfirmasi = Checkout::where('status', '1')->get();
         $diproses = Checkout::where('status', '2')->get();
         $dikirim = Checkout::where('status', '3')->get();
-        $penjualanSelesai = Checkout::where('status', '4')->get();
+        $penjualanSelesai = Checkout::withTrashed()->where('status', '4')->get();
         $hasilPenjualan = 0;
         foreach ($penjualanSelesai as $selesai) {
             $hasilPenjualan += $selesai->total;

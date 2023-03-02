@@ -17,11 +17,11 @@ class PenjualanController extends Controller
             $tanggal = explode(' to ', $request->timestamp);
             $start = Carbon::parse($tanggal[0])->format('Y-m-d');
             $akhir = Carbon::parse($tanggal[1])->format('Y-m-d');
-            $penjualans = Checkout::with(['alamat', 'pesanans'])->whereBetween('created_at', [$start, $akhir])->get();
+            $penjualans = Checkout::withTrashed()->with(['alamat', 'pesanans'])->where('status', '4')->whereBetween('created_at', [$start, $akhir])->get();
         } else {
             $start = Carbon::parse($request->timestamp)->format('Y-m-d');
             $akhir = $start;
-            $penjualans = Checkout::with(['alamat', 'pesanans'])->where('created_at', 'LIKE', '%' . $start . '%')->get();
+            $penjualans = Checkout::withTrashed()->with(['alamat', 'pesanans'])->where('status', '4')->where('created_at', 'LIKE', '%' . $start . '%')->get();
         }
 
         $total = 0;

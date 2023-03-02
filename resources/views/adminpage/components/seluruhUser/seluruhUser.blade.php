@@ -31,11 +31,12 @@
                                         @if ($user->foto != null)
                                             <img class="rounded-circle" width="70"
                                                 src="{{ asset('storage/' . $user->foto) }}"
-                                                style="background-size: contain">
+                                                style="background-size: contain; aspect-ratio: 1/1">
                                         @else
                                             <img class="rounded-circle"
                                                 src="https://st3.depositphotos.com/15648834/17930/v/600/depositphotos_179308454-stock-illustration-unknown-person-silhouette-glasses-profile.jpg"
-                                                width="70" style="background-size: contain; border: 0;">
+                                                width="70"
+                                                style="background-size: contain; border: 0; aspect-ratio: 1/1">
                                         @endif
                                     </td>
                                 </tr>
