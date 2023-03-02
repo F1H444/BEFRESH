@@ -85,8 +85,12 @@
     <!-- Categories Section End -->
 
     <!-- Product Section Begin -->
+    <div class="container my-5">
+        <h2 class="mb-4 text-center" style="font-weight: bold">Produk Terfavorit</h2>
+    </div>
     <section class="product spad">
         <div class="container">
+            
             <div class="row">
                 @foreach ($kues as $kue)
                     <div class="col-lg-3 col-md-6 col-sm-6">

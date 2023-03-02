@@ -14,7 +14,7 @@
                 <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
                     <thead class="text-center">
                         <tr>
-                            <th class="text-center">#</th>
+                            <th class="text-center">No</th>
                             <th class="text-center">Nama Penerima</th>
                             <th class="text-center">Alamat</th>
                             <th class="text-center">Total Harga</th>
