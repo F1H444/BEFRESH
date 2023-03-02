@@ -37,7 +37,11 @@
                 </li>
                 <li>
                     <a href="/pesanan-admin/menunggu-konfirmasi"><i class="bi bi-circle"></i><span>Menunggu
-                            Konfirmasi</span></a>
+                            Konfirmasi</span>
+                        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ App\Models\Checkout::where('status', '1')->count() }}
+                        </span>
+                    </a>
                 </li>
                 <li>
                     <a href="/pesanan-admin/diproses"><i class="bi bi-circle"></i><span>Diproses</span></a>
