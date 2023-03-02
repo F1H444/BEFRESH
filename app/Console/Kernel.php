@@ -15,7 +15,11 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->call(function () {
+           Checkout::where('payment_status', '2')->where('status', '3')->update([
+                'status' => '4'
+           ]);
+        })->cron(0 0 */3 * *);
     }
 
     /**
