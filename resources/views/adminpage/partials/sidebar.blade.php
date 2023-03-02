@@ -33,7 +33,11 @@
             </a>
             <ul id="pesanan-nav" class="nav-content collapse " data-bs-parent="#sidebar-nav">
                 <li>
-                    <a href="/pesanan-admin/belum-dibayar"><i class="bi bi-circle"></i><span>Belum Dibayar</span></a>
+                    <a href="/pesanan-admin/belum-dibayar"><i class="bi bi-circle"></i><span>Belum Dibayar</span>
+                        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ App\Models\Checkout::where('payment_status', '1')->count() }}
+                        </span>
+                    </a>
                 </li>
                 <li>
                     <a href="/pesanan-admin/menunggu-konfirmasi"><i class="bi bi-circle"></i><span>Menunggu
@@ -44,16 +48,32 @@
                     </a>
                 </li>
                 <li>
-                    <a href="/pesanan-admin/diproses"><i class="bi bi-circle"></i><span>Diproses</span></a>
+                    <a href="/pesanan-admin/diproses"><i class="bi bi-circle"></i><span>Diproses</span>
+                        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ App\Models\Checkout::where('status', '2')->count() }}
+                        </span>
+                    </a>
                 </li>
                 <li>
-                    <a href="/pesanan-admin/dikirim"><i class="bi bi-circle"></i><span>Dikirim</span></a>
+                    <a href="/pesanan-admin/dikirim"><i class="bi bi-circle"></i><span>Dikirim</span>
+                        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ App\Models\Checkout::where('status', '3')->count() }}
+                        </span>
+                    </a>
                 </li>
                 <li>
-                    <a href="/pesanan-admin/selesai"><i class="bi bi-circle"></i><span>Selesai</span></a>
+                    <a href="/pesanan-admin/selesai"><i class="bi bi-circle"></i><span>Selesai</span>
+                        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ App\Models\Checkout::where('status', '4')->count() }}
+                        </span>
+                    </a>
                 </li>
                 <li>
-                    <a href="/pesanan-admin/dibatalkan"><i class="bi bi-circle"></i><span>Dibatalkan</span></a>
+                    <a href="/pesanan-admin/dibatalkan"><i class="bi bi-circle"></i><span>Dibatalkan</span>
+                        <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                            {{ App\Models\Checkout::where('status', '5')->count() }}
+                        </span>
+                    </a>
                 </li>
             </ul>
         </li><!-- End pesanan Nav -->
