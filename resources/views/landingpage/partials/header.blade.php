@@ -32,6 +32,11 @@
                             <div class="header__top__right__cart">
                                 <a href="/cart"><img src="{{ asset('assets/img/icon/cart.png') }}" alt="">
                                 </a>
+                                @if (isset(auth()->user()->id))
+                                    <span class="top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                        {{ App\Models\Keranjang::where('user_id', auth()->user()->id)->count() }}
+                                    </span>
+                                @endif
                             </div>
                             <a href="/pesanan" class="text-dark">
                                 <i class="fa fa-list-alt ms-3" style="font-size: 30px; transform:translateY(8px)"
