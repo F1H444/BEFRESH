@@ -54,6 +54,7 @@
                                                 </div>
                                             </td>
                                             <td class="quantity__item">
+                                                <div>Stok <span>{{ $keranjang->produk->stock }}</span></div>
                                                 <div class="quantity">
                                                     <form action="/cart/update/{{ $keranjang->produk->id }}" method="post">
                                                         @csrf
