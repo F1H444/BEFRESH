@@ -154,5 +154,6 @@ Route::post('/setting', [AdminDashboardController::class, 'settingProses'])->mid
 Route::get('/komentar-admin', [AdminDashboardController::class, 'komentarAdmin'])->middleware('admin');
 Route::get('/seluruh-user', [AdminDashboardController::class, 'seluruhUser'])->middleware('admin');
 Route::get('/cetak-pdf', [PenjualanController::class, 'cetakPdf'])->middleware('admin');
+Route::get('/cetak-rating', [RatingAdminController::class, 'cetakRating'])->middleware('admin');
 Route::get('/profile-admin', [AdminDashboardController::class, 'ubahProfile'])->middleware('admin');
 Route::post('/changePassword/{user:id}', [ProfileController::class, 'changePassword'])->middleware('auth');
