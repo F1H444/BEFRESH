@@ -10,8 +10,10 @@
         <div class="card-header py-3">
             <h6 class="m-0 font-weight-bold text-primary">Rating Produk</h6>
         </div>
-        <div class="card-body">
+        <div class="container">
             <a href="/cetak-rating" class="btn btn-success my-4">Cetak PDF</a>
+        </div>
+        <div class="card-body">
             <div class="table-responsive">
                 <table class="table table-striped dt-responsive nowrap stripe" id="dataTable" width="100%" cellspacing="0">
                     <thead class="text-center">

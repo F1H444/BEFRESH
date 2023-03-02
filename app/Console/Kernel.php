@@ -3,6 +3,7 @@
 namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
+use App\Models\Checkout;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
 class Kernel extends ConsoleKernel
@@ -19,7 +20,7 @@ class Kernel extends ConsoleKernel
            Checkout::where('payment_status', '2')->where('status', '3')->update([
                 'status' => '4'
            ]);
-        })->cron(0 0 */3 * *);
+        })->cron('0 0 */3 * *');
     }
 
     /**
