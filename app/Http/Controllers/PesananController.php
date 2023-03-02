@@ -9,7 +9,7 @@ class PesananController extends Controller
 {
     public function index()
     {
-        $checkouts = Checkout::where('user_id', auth()->user()->id)->with(['alamat', 'user', 'pesanans'])->get();
+        $checkouts = Checkout::where('user_id', auth()->user()->id)->with(['alamat', 'user', 'pesanans'])->orderBy('payment_status', 'ASC')->get();
         return view('landingpage.pesanans', [
             'checkouts' => $checkouts,
         ]);
