@@ -16,19 +16,23 @@ class KategoriSeeder extends Seeder
     public function run()
     {
         Kategori::create([
-            'nama' => 'Slice Cake'
+            'nama' => 'Minyak goreng'
         ]);
         Kategori::create([
-            'nama' => 'Donuts'
+            'nama' => 'Beras'
+        ]);
+       
+          Kategori::create([
+            'nama' => 'Kopi'
         ]);
         Kategori::create([
-            'nama' => 'Whole Cake'
+            'nama' => 'Garam'
+        ]);
+          Kategori::create([
+            'nama' => 'Detergen'
         ]);
         Kategori::create([
-            'nama' => 'Traditional Snack'
-        ]);
-        Kategori::create([
-            'nama' => 'Pastry'
+            'nama' => 'Minuman'
         ]);
     }
 }

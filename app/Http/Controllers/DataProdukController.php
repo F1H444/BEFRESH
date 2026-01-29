@@ -8,7 +8,7 @@ use App\Models\Kategori;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
-class DataKueController extends Controller
+class DataProdukController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -18,7 +18,7 @@ class DataKueController extends Controller
     public function index()
     {
         $produks = Produk::with(['kategori'])->latest()->get();
-        return view('adminpage.components.dataKue.index', [
+        return view('adminpage.components.dataProduk.index', [
             'produks' => $produks
         ]);
     }
@@ -31,7 +31,7 @@ class DataKueController extends Controller
     public function create()
     {
         $kategoris = Kategori::all();
-        return view('adminpage.components.dataKue.create', [
+        return view('adminpage.components.dataProduk.create', [
             'kategoris' => $kategoris
         ]);
     }
@@ -51,16 +51,18 @@ class DataKueController extends Controller
             'stock' => 'required|numeric',
             'foto' => 'required|image|mimes:jpeg,png,jpg|file|max:2048',
             'kategori_id' => 'required',
+            'tanggal' => 'required',
+
             'deskripsi' => 'required'
         ]);
 
         if ($request->file('foto')) {
-            $validateData['foto'] = $request->file('foto')->store('fotoKue', 'public');
+            $validateData['foto'] = $request->file('foto')->store('fotoProduk', 'public');
         }
 
         Produk::create($validateData);
 
-        return redirect('/data-kue')->with('berhasil', 'Produk Kue Baru Telah Dibuat!');
+        return redirect('/data-produk')->with('berhasil', 'Produk Produk Baru Telah Dibuat!');
     }
 
     /**
@@ -84,11 +86,10 @@ class DataKueController extends Controller
     {
         $produk = Produk::with(['kategori'])->findOrFail($id);
         $kategoris = Kategori::all();
-        return view('adminpage.components.dataKue.edit', [
+        return view('adminpage.components.dataProduk.edit', [
             'kategoris' => $kategoris,
             'produk' => $produk
         ]);
-        
     }
 
     /**
@@ -107,7 +108,9 @@ class DataKueController extends Controller
             'berat' => 'required|numeric',
             'stock' => 'required|numeric',
             'kategori_id' => 'required',
+            'tanggal' => 'required',
             'deskripsi' => 'required'
+
         ];
 
         if ($request->file('foto')) {
@@ -120,14 +123,14 @@ class DataKueController extends Controller
             if ($produk->foto) {
                 Storage::delete($produk->foto);
             }
-            $validateData['foto'] = $request->file('foto')->store('fotoKue', 'public');
+            $validateData['foto'] = $request->file('foto')->store('fotoProduk', 'public');
         } else {
             $validateData['foto'] = $produk->foto;
         }
 
         Produk::where('id', $id)->update($validateData);
 
-        return redirect('/data-kue')->with('berhasil', 'Data Kue Telah Diubah!');
+        return redirect('/data-produk')->with('berhasil', 'Data Produk Telah Diubah!');
     }
 
     /**
@@ -143,6 +146,6 @@ class DataKueController extends Controller
             Storage::delete($produk->foto);
         }
         Produk::destroy($id);
-        return redirect('/data-kue')->with('berhasil', 'Data Kue Telah Dihapus!');
+        return redirect('/data-produk')->with('berhasil', 'Data Produk Telah Dihapus!');
     }
 }

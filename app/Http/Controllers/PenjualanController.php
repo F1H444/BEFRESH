@@ -40,6 +40,6 @@ class PenjualanController extends Controller
             'total' => $total,
         ]);
 
-        return $pdf->download('PenjualanKue/' . $start . '-' . $akhir . '.pdf');
+        return $pdf->download('PenjualanProduk/' . $start . '-' . $akhir . '.pdf');
     }
 }

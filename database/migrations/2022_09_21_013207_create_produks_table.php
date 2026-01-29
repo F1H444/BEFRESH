@@ -21,6 +21,7 @@ return new class extends Migration
             $table->string('harga');
             $table->string('stock');
             $table->integer('berat');
+            $table->date('tanggal');
             $table->string('foto');
             $table->timestamps();
         });

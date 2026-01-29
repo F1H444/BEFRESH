@@ -9,7 +9,7 @@
                         <thead>
                             <tr>
                                 <th> No </th>
-                                <th> Nama Kue </th>
+                                <th> Nama Produk </th>
                                 <th> Harga </th>
                                 <th> Stok </th>
                                 <th> Aksi </th>
@@ -29,7 +29,7 @@
                                                 @csrf
                                                 <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
                                             </form>
-                                            <a href="/data-kue/{{ $produk->id }}/edit"
+                                            <a href="/data-produk/{{ $produk->id }}/edit"
                                                 class="btn btn-success ms-2 btn-sm">Edit</a>
                                         </div>
                                     </td>

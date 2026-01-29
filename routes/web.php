@@ -5,7 +5,7 @@ use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\DaftarAlamatController;
 use App\Http\Controllers\DashboardUserController;
 use App\Http\Controllers\DataKategoriController;
-use App\Http\Controllers\DataKueController;
+use App\Http\Controllers\DataProdukController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\OngkirController;
@@ -60,7 +60,7 @@ Route::get('/', function () {
         $komentarUser = null;
     }
     return view('landingpage.welcome', [
-        'kues' => $bestProduks,
+        'produks' => $bestProduks,
         'kategoris' => $kategoris,
         'komentars' => $komentars,
         'komentarUser' => $komentarUser,
@@ -104,7 +104,7 @@ Route::group(['prefix' => 'adminpage', 'Middleware' => ['login', 'level:admin']]
     Route::get('/', [LoginController::class, 'index']);
 });
 
-Route::resource('/data-kue', DataKueController::class)->middleware('admin');
+Route::resource('/data-produk', DataProdukcontroller::class)->middleware('admin');
 Route::get('/data-kategori/list/{kategori:id}', [DataKategoriController::class, 'list']);
 Route::resource('/data-kategori', DataKategoriController::class)->middleware('admin');
 
@@ -134,7 +134,8 @@ Route::get('/pesanan/{checkout:id}', [PesananController::class, 'detailPesanan']
 Route::post('payments/midtrans-notification', [PaymentCallbackController::class, 'receive']);
 // Route::resource('/contact', ContactController::class)->middleware('auth');
 
-Route::post('/changeStatus/{checkout:id}', [PesananController::class, 'changeStatus'])->middleware('auth');
+Route::post('/changeStatus/{checkout}', [PesananController::class, 'changeStatus'])->name('pesanan.changeStatus')->middleware('auth');
+Route::post('/cekStatus/{checkout}', [PesananController::class, 'cekStatus'])->name('pesanan.cekStatus')->middleware('auth');
 
 Route::get('/pesanan-admin/belum-dibayar', [PesananController::class, 'belumDibayar'])->middleware('admin');
 Route::get('/pesanan-admin/menunggu-konfirmasi', [PesananController::class, 'menungguKonfirmasi'])->middleware('admin');

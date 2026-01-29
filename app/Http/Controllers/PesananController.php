@@ -9,7 +9,15 @@ class PesananController extends Controller
 {
     public function index()
     {
-        $checkouts = Checkout::where('user_id', auth()->user()->id)->with(['alamat', 'user', 'pesanans'])->orderBy('payment_status', 'ASC')->get();
+        $userId = auth()->user()->id;
+        $unpaidCheckouts = Checkout::where('user_id', $userId)->where('payment_status', '1')->where('status', '!=', '5')->get();
+
+        // Auto-sync status with Midtrans for unpaid orders
+        foreach ($unpaidCheckouts as $checkout) {
+            $this->syncMidtransStatus($checkout);
+        }
+
+        $checkouts = Checkout::where('user_id', $userId)->with(['alamat', 'user', 'pesanans'])->orderBy('created_at', 'DESC')->get();
         return view('landingpage.pesanans', [
             'checkouts' => $checkouts,
         ]);
@@ -79,10 +87,6 @@ class PesananController extends Controller
 
     public function changeStatus(Request $request, Checkout $checkout)
     {
-        // return $request;
-
-        $checkout = Checkout::where('id', $checkout->id)->first();
-
         if ($request->action == 'batal') {
             $checkout->update([
                 'status' => '5',
@@ -107,5 +111,63 @@ class PesananController extends Controller
             ]);
             return back()->with('success', 'Pesanan berhasil dikirim');
         }
+
+        return back();
+    }
+
+    public function cekStatus(Checkout $checkout)
+    {
+        $result = $this->syncMidtransStatus($checkout);
+
+        if ($result['status'] == 'success') {
+            return back()->with('success', $result['message']);
+        } elseif ($result['status'] == 'info') {
+            return back()->with('info', $result['message']);
+        } else {
+            return back()->with('error', $result['message']);
+        }
+    }
+
+    private function syncMidtransStatus(Checkout $checkout)
+    {
+        $serverKey = config('midtrans.server_key');
+        $orderId = $checkout->id;
+        $url = "https://api.sandbox.midtrans.com/v2/$orderId/status";
+
+        try {
+            $response = \Illuminate\Support\Facades\Http::withHeaders([
+                'Accept' => 'application/json',
+                'Content-Type' => 'application/json',
+                'Authorization' => 'Basic ' . base64_encode($serverKey . ':'),
+            ])->get($url);
+
+            $data = $response->json();
+
+            if ($response->successful() && isset($data['transaction_status'])) {
+                $transactionStatus = $data['transaction_status'];
+
+                if ($transactionStatus == 'settlement' || $transactionStatus == 'capture') {
+                    $checkout->update([
+                        'payment_status' => 2,
+                        'status' => 1
+                    ]);
+                    return ['status' => 'success', 'message' => 'Pembayaran berhasil dikonfirmasi!'];
+                } elseif ($transactionStatus == 'pending') {
+                    return ['status' => 'info', 'message' => 'Pesanan masih menunggu pembayaran.'];
+                } elseif ($transactionStatus == 'expire') {
+                    $checkout->update(['payment_status' => 3]);
+                    return ['status' => 'error', 'message' => 'Pesanan sudah kadaluarsa.'];
+                } elseif ($transactionStatus == 'cancel' || $transactionStatus == 'deny') {
+                    $checkout->update(['payment_status' => 4]);
+                    return ['status' => 'error', 'message' => 'Pesanan dibatalkan atau ditolak.'];
+                }
+            } else {
+                return ['status' => 'info', 'message' => 'Pesanan belum diproses di Midtrans.'];
+            }
+        } catch (\Exception $e) {
+            return ['status' => 'error', 'message' => 'Gagal sinkronisasi: ' . $e->getMessage()];
+        }
+
+        return ['status' => 'info', 'message' => 'Status: ' . ($data['transaction_status'] ?? 'None')];
     }
 }

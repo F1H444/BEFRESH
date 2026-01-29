@@ -31,8 +31,9 @@ class RatingAdminController extends Controller
             "produks" => $produks,
         ]);
     }
-    
-    public function cetakRating() {
+
+    public function cetakRating()
+    {
         $produks = Produk::latest()->get();
         $produks = $produks->map(function ($produk) {
             $produkRatings = ProdukRating::where('produk_id', '=', $produk->id)->get();
@@ -47,11 +48,11 @@ class RatingAdminController extends Controller
             }
             return $produk;
         });
-        
+
         $pdf = FacadePdf::loadView('adminpage.partials.exports.ratingUser', [
             'produks' => $produks,
         ]);
 
-        return $pdf->download('ratingKue.pdf');
+        return $pdf->download('ratingProduk.pdf');
     }
 }

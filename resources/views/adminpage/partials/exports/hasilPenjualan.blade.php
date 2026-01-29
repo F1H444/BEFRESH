@@ -21,8 +21,8 @@
 </head>
 
 <body style="padding: 20px;">
-    <h1 style="text-align: center;">MANVEY BAKERY</h1>
-    <h2 style="text-align: center; color: #813c3c;">Total Penjualan Kue</h2>
+    <h1 style="text-align: center;">BEFRESH</h1>
+    <h2 style="text-align: center; color: #813c3c;">Total Penjualan Produk</h2>
     <h4 style="text-align: center;">{{ $start }} - {{ $akhir }}</h4>
     <table style="width: 100%; ">
         <thead>

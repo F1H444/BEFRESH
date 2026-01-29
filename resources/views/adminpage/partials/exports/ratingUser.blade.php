@@ -13,6 +13,7 @@
             border: 1px solid;
             text-align: center;
         }
+
         table tbody tr td ul {
             list-style: none;
         }
@@ -20,7 +21,7 @@
 </head>
 
 <body style="padding: 20px;">
-    <h1 style="text-align: center;">MANVEY BAKERY</h1>
+    <h1 style="text-align: center;">BEFRESH</h1>
     <h2 style="text-align: center; color: #813c3c;">Rating User</h2>
     <table style="width: 100%; ">
         <thead>

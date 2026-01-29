@@ -40,31 +40,28 @@ class ProdukController extends Controller
 
     public function cariProduk(Request $request)
     {
-        if ($request->keyword == null || $request->keyword == '') {
-            $produks = Produk::with(['kategori'])->latest()->get();
-            $produks = $produks->map(function ($produk) {
-                $produkRatings = ProdukRating::where('produk_id', '=', $produk->id)->get();
-                if ($produkRatings->count() == 0) {
-                    $produk->rating = 0;
-                } else {
-                    $rating = $produkRatings->sum('rating') / $produkRatings->count();
-                    $produk->rating = $rating;
-                }
-                return $produk;
-            });
-        } else {
-            $produks = Produk::with(['kategori'])->where('nama', 'LIKE', '%' . $request->keyword . '%')->latest()->get();
-            $produks = $produks->map(function ($produk) {
-                $produkRatings = ProdukRating::where('produk_id', '=', $produk->id)->get();
-                if ($produkRatings->count() == 0) {
-                    $produk->rating = 0;
-                } else {
-                    $rating = $produkRatings->sum('rating') / $produkRatings->count();
-                    $produk->rating = $rating;
-                }
-                return $produk;
-            });
+        $query = Produk::with(['kategori']);
+
+        if ($request->keyword) {
+            $query->where('nama', 'LIKE', '%' . $request->keyword . '%');
         }
+
+        if ($request->kategori_id) {
+            $query->where('kategori_id', $request->kategori_id);
+        }
+
+        $produks = $query->latest()->get();
+
+        $produks = $produks->map(function ($produk) {
+            $produkRatings = ProdukRating::where('produk_id', '=', $produk->id)->get();
+            if ($produkRatings->count() == 0) {
+                $produk->rating = 0;
+            } else {
+                $rating = $produkRatings->sum('rating') / $produkRatings->count();
+                $produk->rating = $rating;
+            }
+            return $produk;
+        });
 
         return response()->json($produks);
     }
